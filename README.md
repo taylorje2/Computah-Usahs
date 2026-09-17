@@ -4,7 +4,6 @@ Our idea for the project is a project management app. The app will feature proje
 ### Contributors/Branches:
 - Jayden Taylor : `jetaylor`
 - Steven Mullins : `smullins`
-- Daniel Macharia : `<branch name>`
 
 ## AI Disclosure
 - 
