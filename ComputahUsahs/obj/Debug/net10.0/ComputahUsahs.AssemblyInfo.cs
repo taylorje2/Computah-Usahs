@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ComputahUsahs")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+45637d9a9903d3505e76c4fafc5845f15dd2b678")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2d1cdcbfd07314e9cb6fbdeaf2b8e84204b66257")]
 [assembly: System.Reflection.AssemblyProductAttribute("ComputahUsahs")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ComputahUsahs")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
