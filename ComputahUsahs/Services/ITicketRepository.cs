@@ -10,7 +10,7 @@ public interface ITicketRepository
     Task<Ticket> CreateAsync(Ticket newTicket);
     Task<bool> UpdateAsync(int oldId, Ticket updatedTicket);
 
-    // Kanban functionality
+    // Kanban/Ticket functionality
     Task<bool> UpdateStatusAsync(int id, TicketStatus status);
 
     Task<bool> AssignUserAsync(int id, string? userId);

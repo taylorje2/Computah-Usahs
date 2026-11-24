@@ -2,7 +2,6 @@ using ComputahUsahs.Models;
 using ComputahUsahs.Models.Enums;
 using ComputahUsahs.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.DataProtection.Repositories;
 
 namespace ComputahUsahs.Services;
 
@@ -17,36 +16,82 @@ public class TicketRepository : ITicketRepository
 
     public async Task<ICollection<Ticket>> ReadAllAsync(int projectId)
     {
-        
+        return await _db.Tickets.Where(s => s.ProjectId == projectId).ToListAsync();
     }
 
     public async Task<Ticket?> ReadAsync(int id)
     {
-        
+        return await _db.Tickets.FirstOrDefaultAsync(t => t.Id == id);
     }
 
     public async Task<Ticket> CreateAsync(Ticket newTicket)
     {
-        
+        await _db.Tickets.AddAsync(newTicket);
+        await _db.SaveChangesAsync();
+        return newTicket;
+    }
+
+    // Assign a user to the ticket
+    public async Task<bool> AssignUserAsync(int id, string? userId)
+    {
+        var ticket = await ReadAsync(id);
+
+        if (ticket is null)
+        {
+            return false;
+        }
+
+        ticket.AssignedUserId = userId;
+
+        await _db.SaveChangesAsync();
+        return true;
     }
 
     public async Task<bool> UpdateAsync(int oldId, Ticket updatedTicket)
     {
-        
+        var updateTicket = await ReadAsync(oldId);
+
+        if(updateTicket is null)
+        {
+            return false;
+        }
+
+        updateTicket.Title = updatedTicket.Title;
+        updateTicket.Description = updatedTicket.Description;
+        updateTicket.Priority = updatedTicket.Priority;
+        updateTicket.DueDate = updatedTicket.DueDate;
+
+        await _db.SaveChangesAsync();
+        return true;
     }
 
+    // Update ticket status
     public async Task<bool> UpdateStatusAsync(int id, TicketStatus status)
     {
-        
-    }
+        var tStatus = await ReadAsync(id);
 
-    public async Task<bool> AssignUserAsync(int id, string? userId)
-    {
-        
+        if (tStatus is null)
+        {
+            return false;
+        }
+
+        tStatus.Status = status;
+
+        await _db.SaveChangesAsync();
+        return true;
     }
 
     public async Task<bool> DeleteAsync(int id)
     {
-        
+        var deleteTicket = await ReadAsync(id);
+
+        if(deleteTicket == null)
+        {
+            return false;
+        }
+
+        _db.Tickets.Remove(deleteTicket);
+        await _db.SaveChangesAsync();
+        return true;
     }
 }
