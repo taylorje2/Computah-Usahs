@@ -10,6 +10,6 @@ public class Contributor
 
     public string UserId { get; set; } = string.Empty;
     public User User { get; set; } = null!;
-    public ContributorRole Role { get; set; } = ContributorRole.Contributor;
+    public ContributorRole ContributorRole { get; set; } = ContributorRole.Contributor;
     public DateTime DateAdded { get; set; } = DateTime.UtcNow;
 }
