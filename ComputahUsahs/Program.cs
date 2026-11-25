@@ -16,6 +16,7 @@ builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfi
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
+builder.Services.AddScoped<IContributorRepository, ContributorRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
