@@ -9,3 +9,4 @@ Our idea for the project is a project management app. The app will feature proje
 - 
 
 ## Accessibility
+
