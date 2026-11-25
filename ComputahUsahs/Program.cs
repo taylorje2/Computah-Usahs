@@ -18,6 +18,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
 builder.Services.AddScoped<IContributorRepository, ContributorRepository>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
+builder.Services.AddScoped<IResourceRepository, ResourceRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
