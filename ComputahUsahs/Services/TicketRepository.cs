@@ -16,7 +16,7 @@ public class TicketRepository : ITicketRepository
 
     public async Task<ICollection<Ticket>> ReadAllAsync(int projectId)
     {
-        return await _db.Tickets.Where(t => t.ProjectId == projectId).ToListAsync();
+        return await _db.Tickets.Where(t => t.ProjectId == projectId).Include(t => t.AssignedUser).ToListAsync();
     }
 
     public async Task<Ticket?> ReadAsync(int id)

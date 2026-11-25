@@ -1,0 +1,95 @@
+@model ICollection<Ticket>
+@using ComputahUsahs.Models.Enums
+
+@{
+    @* ADD PROJECT NAME BESIDE KANBAN *@
+    ViewData["Title"] = "Kanban";
+
+    @* Ticket status categories *@
+    var backlog = Model.Where(t => t.Status == TicketStatus.Backlog);
+    var active = Model.Where(t => t.Status == TicketStatus.Active);
+    var resolved = Model.Where(t => t.Status == TicketStatus.Resolved);
+    var closed = Model.Where(t => t.Status == TicketStatus.Closed);
+
+
+}
+
+<div class="container-fluid">
+    <div class="row">
+        @* Insert project name variable for header *@
+        <h1 class="display-3 text-center"><strong>Ticket Tracker</strong></h1>
+    </div>
+    <div class="row">
+        <div class="col-3">
+            <h4 class="display-5 text-center">Backlog (@backlog.Count())</h4>
+
+            @foreach (var ticket in backlog)
+            {
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">@ticket.Title</h5>
+                        <div class="card-text ms-2 fs-5">
+                            <p>Priority: @ticket.Priority</p>
+                            <p>Assigned to: @(ticket.AssignedUser?.UserName ?? "Unassigned")</p>
+                            <p>Due Date: @(ticket.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div> @* End Backlog *@
+
+        <div class="col-3">
+            <h4 class="display-5 text-center">Active (@active.Count())</h4>
+
+            @foreach (var ticket in active)
+            {
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">@ticket.Title</h5>
+                        <div class="card-text ms-2 fs-5">
+                            <p>Priority: @ticket.Priority</p>
+                            <p>Assigned to: @(ticket.AssignedUser?.UserName ?? "Unassigned")</p>
+                            <p>Due Date: @(ticket.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div> @* End Active *@
+
+        <div class="col-3"> 
+            <h4 class="display-5 text-center">Resolved (@resolved.Count())</h4>
+
+            @foreach (var ticket in resolved)
+            {
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">@ticket.Title</h5>
+                        <div class="card-text ms-2 fs-5">
+                            <p>Priority: @ticket.Priority</p>
+                            <p>Assigned to: @(ticket.AssignedUser?.UserName ?? "Unassigned")</p>
+                            <p>Due Date: @(ticket.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div> @* End Resolved *@
+
+        <div class="col-3">
+            <h4 class="display-5 text-center">Closed (@closed.Count())</h4>
+
+            @foreach (var ticket in closed)
+            {
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">@ticket.Title</h5>
+                        <div class="card-text ms-2 fs-5">
+                            <p>Priority: @ticket.Priority</p>
+                            <p>Assigned to: @(ticket.AssignedUser?.UserName ?? "Unassigned")</p>
+                            <p>Due Date: @(ticket.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div> @* End Closed *@
+    </div>
+</div>
