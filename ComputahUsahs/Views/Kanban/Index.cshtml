@@ -25,16 +25,8 @@
 
             @foreach (var ticket in backlog)
             {
-                <div class="card mb-2">
-                    <div class="card-body">
-                        <h5 class="card-title text-center">@ticket.Title</h5>
-                        <div class="card-text ms-2 fs-5">
-                            <p>Priority: @ticket.Priority</p>
-                            <p>Assigned to: @(ticket.AssignedUser?.UserName ?? "Unassigned")</p>
-                            <p>Due Date: @(ticket.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
-                        </div>
-                    </div>
-                </div>
+                @* Partial from _TicketCard.cshtml *@
+                <partial name="_TicketCard" model="ticket" />
             }
         </div> @* End Backlog *@
 
@@ -43,16 +35,8 @@
 
             @foreach (var ticket in active)
             {
-                <div class="card mb-2">
-                    <div class="card-body">
-                        <h5 class="card-title text-center">@ticket.Title</h5>
-                        <div class="card-text ms-2 fs-5">
-                            <p>Priority: @ticket.Priority</p>
-                            <p>Assigned to: @(ticket.AssignedUser?.UserName ?? "Unassigned")</p>
-                            <p>Due Date: @(ticket.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
-                        </div>
-                    </div>
-                </div>
+                @* Partial from _TicketCard.cshtml *@
+                <partial name="_TicketCard" model="ticket" />
             }
         </div> @* End Active *@
 
@@ -61,16 +45,8 @@
 
             @foreach (var ticket in resolved)
             {
-                <div class="card mb-2">
-                    <div class="card-body">
-                        <h5 class="card-title text-center">@ticket.Title</h5>
-                        <div class="card-text ms-2 fs-5">
-                            <p>Priority: @ticket.Priority</p>
-                            <p>Assigned to: @(ticket.AssignedUser?.UserName ?? "Unassigned")</p>
-                            <p>Due Date: @(ticket.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
-                        </div>
-                    </div>
-                </div>
+                @* Partial from _TicketCard.cshtml *@
+                <partial name="_TicketCard" model="ticket" />
             }
         </div> @* End Resolved *@
 
@@ -79,16 +55,8 @@
 
             @foreach (var ticket in closed)
             {
-                <div class="card mb-2">
-                    <div class="card-body">
-                        <h5 class="card-title text-center">@ticket.Title</h5>
-                        <div class="card-text ms-2 fs-5">
-                            <p>Priority: @ticket.Priority</p>
-                            <p>Assigned to: @(ticket.AssignedUser?.UserName ?? "Unassigned")</p>
-                            <p>Due Date: @(ticket.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
-                        </div>
-                    </div>
-                </div>
+                @* Partial from _TicketCard.cshtml *@
+                <partial name="_TicketCard" model="ticket" />
             }
         </div> @* End Closed *@
     </div>
