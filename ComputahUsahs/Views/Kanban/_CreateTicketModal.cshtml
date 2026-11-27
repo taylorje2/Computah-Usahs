@@ -16,7 +16,7 @@
                 <input asp-for="ProjectId" type="hidden" />
                 <div class="modal-body">
                     @* Ticket Title *@
-                    <div class="row mb-3 ms-2 me-2 fs-5">
+                    <div class="row mb-3 ms-1 me-2 fs-5">
                         <div class="col-sm-1">
                             <label asp-for="Title" class="form-label">Title:</label>
                         </div>
@@ -27,9 +27,9 @@
                     </div>
 
                     @* Ticket details drop downs and due date picker *@
-                    <div class="row mb-3 ms-2">
+                    <div class="row p-3">
                         @* Ticket Assigned User *@
-                        <div class="col-3">
+                        <div class="col-auto">
                             <label asp-for="AssignedUserId" class="form-label fs-5">Assigned User:</label>
                             <select asp-for="AssignedUserId" class="form-select">
                                 <option value="">Unassigned</option>
@@ -48,11 +48,20 @@
                             <input asp-for="DueDate" type="date" class="form-control" />
                             <span asp-validation-for="DueDate" class="text-danger"></span>
                         </div>
+
+                        @* Ticket Status *@
+                        <div class="col-3">
+                            <label asp-for="Status" class="form-label fs-5">Status:</label>
+                            <select asp-for="Status"
+                                    asp-items="Html.GetEnumSelectList<TicketStatus>()"
+                                    class="form-select">
+                            </select>
+                        </div>
                     </div> @* End Ticket Drop downs/due date picker*@
 
                     @* Ticket Description *@
                     <div class="row mb-3 ms-2 me-2">
-                        <label class="form-label">Description:</label>
+                        <label class="form-label fs-5">Description:</label>
                         <div class="text-editor ticket-description"></div>
                         <input asp-for="Description" type="hidden" class="text-content" />
                         <span asp-validation-for="Description" class="text-danger"></span>

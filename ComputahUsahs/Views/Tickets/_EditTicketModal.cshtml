@@ -50,6 +50,15 @@
                             <input asp-for="DueDate" type="date" class="form-control" />
                             <span asp-validation-for="DueDate" class="text-danger"></span>
                         </div>
+
+                        @* Ticket Status *@
+                        <div class="col-3">
+                            <label asp-for="Status" class="form-label fs-5">Status:</label>
+                            <select asp-for="Status"
+                                    asp-items="Html.GetEnumSelectList<TicketStatus>()"
+                                    class="form-select">
+                            </select>
+                        </div>
                     </div> @* End Ticket Drop downs/due date picker*@
 
                     @* Ticket Description *@

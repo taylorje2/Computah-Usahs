@@ -25,6 +25,9 @@
         <div class="col-auto">
             <p><strong>Due Date: </strong> @(Model.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
         </div>
+        <div class="col-auto">
+            <p><strong>Status: </strong>@Model.Status</p>
+        </div>
     </div>
     @* Description *@
     <div class="row">

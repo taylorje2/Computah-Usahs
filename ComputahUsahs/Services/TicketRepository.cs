@@ -21,7 +21,7 @@ public class TicketRepository : ITicketRepository
 
     public async Task<Ticket?> ReadAsync(int id)
     {
-        return await _db.Tickets.FirstOrDefaultAsync(t => t.Id == id);
+        return await _db.Tickets.Include(t => t.AssignedUser).FirstOrDefaultAsync(t => t.Id == id);
     }
 
     public async Task<Ticket> CreateAsync(Ticket newTicket)
@@ -60,6 +60,7 @@ public class TicketRepository : ITicketRepository
         updateTicket.Description = updatedTicket.Description;
         updateTicket.Priority = updatedTicket.Priority;
         updateTicket.DueDate = updatedTicket.DueDate;
+        updateTicket.Status = updatedTicket.Status;
 
         await _db.SaveChangesAsync();
         return true;
