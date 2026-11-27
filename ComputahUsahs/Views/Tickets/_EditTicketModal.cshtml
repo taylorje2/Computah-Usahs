@@ -1,0 +1,72 @@
+@model Ticket
+@using ComputahUsahs.Models.Enums
+@inject ComputahUsahs.Services.RichTextSanitizer Sanitizer
+
+@* Modal for editing a ticket in details *@
+<div class="modal fade" id="editTicketModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Edit Ticket</h5>
+
+                @* X button for closing the modal *@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form asp-controller="Tickets" asp-action="Edit" method="Post">
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="ProjectId" type="hidden" />
+                <div class="modal-body">
+                    @* Ticket Title *@
+                    <div class="row mb-3 ms-2 me-2 fs-5">
+                        <div class="col-sm-1">
+                            <label asp-for="Title" class="form-label">Title:</label>
+                        </div>
+                        <div class="col">
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    @* Ticket details drop downs and due date picker *@
+                    <div class="row mb-3 ms-2">
+                        @* Ticket Assigned User *@
+                        <div class="col-3">
+                            <label asp-for="AssignedUserId" class="form-label fs-5">Assigned User:</label>
+                            <select asp-for="AssignedUserId" class="form-select">
+                                <option value="">Unassigned</option>
+                            </select>
+                        </div>
+
+                        @* Ticket Priority *@
+                        <div class="col-3">
+                            <label asp-for="Priority" class="form-label fs-5">Priority:</label>
+                            <select asp-for="Priority" asp-items="Html.GetEnumSelectList<TicketPriority>()" class="form-select"></select>
+                        </div>
+
+                        @* Ticket Due Date *@
+                        <div class="col-3 form-group">
+                            <label class="mb-2 fs-5" asp-for="DueDate">Due Date:</label>
+                            <input asp-for="DueDate" type="date" class="form-control" />
+                            <span asp-validation-for="DueDate" class="text-danger"></span>
+                        </div>
+                    </div> @* End Ticket Drop downs/due date picker*@
+
+                    @* Ticket Description *@
+                    <div class="row mb-3 ms-2 me-2">
+                        <label class="form-label">Description:</label>
+                        <div class="text-editor ticket-description"></div>
+                        <input type="hidden" name="Description" value="@Sanitizer.Sanitize(Model.Description)" class="text-content" />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+
+                @* Save/Cancel buttons *@
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save <i class="bi bi-floppy"></i></button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div> @* End modal-content*@
+    </div> @* End modal-dialog*@
+</div> @* End main modal div*@

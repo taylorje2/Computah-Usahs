@@ -36,4 +36,26 @@
             </div>
         </div>
     </div> @* End description*@
+
+    <div class="row">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editTicketModal">
+            Edit <i class="bi bi-pencil-fill"></i>
+        </button>
+
+        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteTicketModal">
+            Delete <i class="bi bi-trash3"></i>
+        </button>
+    </div>
 </div> @* End container div*@
+
+@* Partial for edit ticket modal from _EditTicketModal.cshtml *@
+<partial name="_EditTicketModal" model="Model" />
+
+@* Partial for delete ticket modal from _DeleteTicketModal.cshtml *@
+<partial name="_DeleteTicketModal" model="Model" />
+
+@* Edit modal src *@
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="~/js/text-editor.js" asp-append-version="true"></script>
+}

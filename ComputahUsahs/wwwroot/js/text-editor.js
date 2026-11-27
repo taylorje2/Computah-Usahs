@@ -16,6 +16,10 @@ document.querySelectorAll('.text-editor').forEach(editor => {
 
     const content = editor.parentElement.querySelector('.text-content');
 
+    if (content.value) {
+        quill.clipboard.dangerouslyPasteHTML(content.value);
+    }
+
     quill.on('text-change', function () {
         content.value = quill.getLength() === 1
             ? ''
