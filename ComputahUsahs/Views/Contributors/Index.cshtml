@@ -13,7 +13,7 @@
     </div>
     <div class="row">
         <div class="col text-end">
-            <button type="button" class="btn btn-primary">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#inviteContributorModal">
                 Invite Contributor <i class="bi bi-person-fill-add"></i>
             </button>
         </div>
@@ -56,4 +56,9 @@
     {
         <partial name="_RemoveContributorModal" model="contributor" />
     }
+}
+
+@* Src for copying invite code to clipboard *@
+@section Scripts {
+    <script src="~/js/invitations.js" asp-append-version="true"></script>
 }
