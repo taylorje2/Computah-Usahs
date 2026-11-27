@@ -1,0 +1,48 @@
+@model Invitation
+
+@* Modal for inviting a contributor *@
+<div class="modal fade" id="inviteContributorModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Invite Contributor</h5>
+
+                @* X button for closing the modal *@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div> @* End header div*@
+            
+            @* Invite code generation form *@
+            <form asp-controller="Invitations" asp-action="Create" method="post">
+                <input asp-for="ProjectId" type="hidden" id="inviteProjectId" />
+                <div class="modal-body">
+                    <p class="fs-5">Generate invitation code to invite contributors to the project.</p>
+
+                    <button type="submit" class="btn btn-primary mb-3" id="codeGenerator">Generate Code <i class="bi bi-arrow-counterclockwise"></i></button>
+                    
+                    @if (!string.IsNullOrEmpty(Model.Code))
+                    {
+                        <label class="form-label">Invitation Code:</label>
+                        <div class="input-group">
+                            <input asp-for="Code"
+                                class="form-control"
+                                id="invitationCode"
+                                readonly />
+                            
+                            @* Logic in invitation.js *@
+                            <button type="button" class="btn btn-outline-secondary" id="copyCode">
+                                Copy <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    }
+                </div> @* End body *@
+
+                @* close button *@
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div> @* End footer *@
+            </form>
+        </div> @* End content div *@
+    </div> @* End dialog div *@
+</div> @* End main div*@
