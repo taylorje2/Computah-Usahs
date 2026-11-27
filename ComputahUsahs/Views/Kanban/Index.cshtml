@@ -20,6 +20,15 @@
         <h1 class="display-3 text-center"><strong>Ticket Tracker</strong></h1>
     </div>
     <div class="row">
+        @* Button to add a new ticket to the Kanban. Opens create modal from _CreateTicketModal.cshtml *@
+        <div class="col text-end">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTicketModal">
+                New Ticket <i class="bi bi-plus"></i>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        @* Backlog Column *@
         <div class="col-3">
             <h4 class="display-5 text-center">Backlog (@backlog.Count())</h4>
 
@@ -30,6 +39,7 @@
             }
         </div> @* End Backlog *@
 
+        @* Active Column *@
         <div class="col-3">
             <h4 class="display-5 text-center">Active (@active.Count())</h4>
 
@@ -40,6 +50,7 @@
             }
         </div> @* End Active *@
 
+        @* Resolved Column *@
         <div class="col-3"> 
             <h4 class="display-5 text-center">Resolved (@resolved.Count())</h4>
 
@@ -50,6 +61,7 @@
             }
         </div> @* End Resolved *@
 
+        @* Closed Column *@
         <div class="col-3">
             <h4 class="display-5 text-center">Closed (@closed.Count())</h4>
 
@@ -61,3 +73,6 @@
         </div> @* End Closed *@
     </div>
 </div>
+
+@* Partial for Create Modal *@
+<partial name="_CreateTicketModal" model="new Ticket()" />
