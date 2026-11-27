@@ -1,0 +1,39 @@
+@model Contributor
+
+@* Modal for deleting a ticket *@
+<div class="modal fade" id="removeContributorModal-@Model.UserId" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Remove Contributor</h5>
+
+                @* X button for closing the modal *@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+           <form asp-controller="Contributors" asp-action="Delete" method="post">
+                <input asp-for="UserId" type="hidden" id="removeUserId-@Model.UserId" />
+                <input asp-for="ProjectId" type="hidden" id="removeProjectId-@Model.UserId" />
+
+                @* Confirmation message/details *@
+                <div class="modal-body">
+                    <p class="fs-5">Are you sure you want to remove <strong>@Model.User.UserName</strong> from the project?</p>
+                    <p class="fs-6">
+                        <strong>Project:</strong>
+                        ** Insert Project Name **
+                    </p>
+                </div>
+
+                @* Delete/Cancel buttons *@
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">
+                        Remove <i class="bi bi-trash3"></i>
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+           </form>
+        </div> @* End modal-content*@
+    </div> @* End modal-dialog*@
+</div> @* End main modal div*@

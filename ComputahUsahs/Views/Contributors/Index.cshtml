@@ -1,0 +1,59 @@
+@model ICollection<Contributor>
+@using ComputahUsahs.Models.Enums
+
+@{
+    ViewData["Title"] = "Project Contributors";
+}
+
+<div class="container">
+    <div class="row">
+        <h1 class="display-5 text-center">
+            @ViewData["Title"]
+        </h1>
+    </div>
+    <div class="row">
+        <div class="col text-end">
+            <button type="button" class="btn btn-primary">
+                Invite Contributor <i class="bi bi-person-fill-add"></i>
+            </button>
+        </div>
+    </div>
+    <div class="table-responsive shadow p-3 mt-3 mb-5 bg-body rounded ms-4 me-4">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Username</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Date Added</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                    @foreach (var contributor in Model)
+                    {
+                        <tr>
+                            <td>@contributor.User.UserName</td>
+                            <td>@contributor.ContributorRole</td>
+                            <td>@contributor.DateAdded.ToString("MM/dd/yyyy")</td>
+                            <td class="text-end">
+                                @if (contributor.ContributorRole != ContributorRole.Owner)
+                                {
+                                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#removeContributorModal-@contributor.UserId">
+                                        Remove <i class="bi bi-trash3"></i>
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+        </table>
+    </div> @* End Table div *@
+</div> @* End main container div *@
+
+@foreach (var contributor in Model)
+{
+    if (contributor.ContributorRole != ContributorRole.Owner)
+    {
+        <partial name="_RemoveContributorModal" model="contributor" />
+    }
+}

@@ -39,13 +39,13 @@ public class ContributorRepository : IContributorRepository
 
     public async Task<ICollection<Contributor>> ReadAllAsync(int projectId)
     {
-        return await _db.Contributors.Where(c => c.ProjectId == projectId).ToListAsync();
+        return await _db.Contributors.Where(c => c.ProjectId == projectId).Include(c => c.User).ToListAsync();
         
     }
 
     public async Task<Contributor?> ReadAsync(string userId, int projectId)
     {
-        return await _db.Contributors.FirstOrDefaultAsync(c => c.UserId == userId && c.ProjectId == projectId);
+        return await _db.Contributors.Include(c => c.User).FirstOrDefaultAsync(c => c.UserId == userId && c.ProjectId == projectId);
     }
 
     public async Task<bool> StatusAsync(string userId, int projectId)
