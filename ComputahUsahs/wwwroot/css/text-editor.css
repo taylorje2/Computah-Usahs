@@ -1,0 +1,49 @@
+/* Shared text editor styling */
+.text-editor .ql-editor {
+    font-size: 1rem;
+}
+
+/* Ticket description editor */
+.ticket-description .ql-editor {
+    min-height: 200px;
+    max-height: 350px;
+    overflow-y: auto;
+    font-size: 1rem;
+}
+
+/* Toolbar icon colors */
+.ql-snow .ql-stroke {
+    stroke: #dee2e6;
+}
+
+.ql-snow .ql-fill {
+    fill: #dee2e6;
+}
+
+.ql-snow .ql-picker {
+    color: #dee2e6;
+}
+
+/* Placeholder text */
+.ql-editor.ql-blank::before {
+    color: #adb5bd;
+}
+
+/* Round the toolbar's top corners */
+.ql-toolbar.ql-snow {
+    border-radius: 10px 10px 0 0;
+}
+
+/* Round the editor's bottom corners */
+.text-editor.ql-container {
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+}
+
+.ticket-desc-details {
+    min-height: 200px;
+    border: 1px solid #495057;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1rem;
+}

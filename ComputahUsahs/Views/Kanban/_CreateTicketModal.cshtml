@@ -52,8 +52,9 @@
 
                     @* Ticket Description *@
                     <div class="row mb-3 ms-2 me-2">
-                        <label asp-for="Description" class="form-label fs-5">Description:</label>
-                        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                        <label class="form-label">Description:</label>
+                        <div class="text-editor ticket-description"></div>
+                        <input asp-for="Description" type="hidden" class="text-content" />
                         <span asp-validation-for="Description" class="text-danger"></span>
                     </div>
                 </div>

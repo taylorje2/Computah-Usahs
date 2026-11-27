@@ -8,7 +8,7 @@ using ComputahUsahs.Services;
 namespace ComputahUsahs.Controllers;
 
 [Authorize]
-public class TicketController : Controller
+public class TicketsController : Controller
 {
     private readonly ITicketRepository _ticketRepo;
 
@@ -17,7 +17,7 @@ public class TicketController : Controller
         IProjectRepository projectRepo
         _projectRepo = projectRepo;*/
 
-    public TicketController(ITicketRepository ticketRepo)
+    public TicketsController(ITicketRepository ticketRepo)
     {
         _ticketRepo = ticketRepo;
     }

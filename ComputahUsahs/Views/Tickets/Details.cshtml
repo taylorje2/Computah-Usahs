@@ -1,0 +1,39 @@
+@model Ticket
+@inject ComputahUsahs.Services.RichTextSanitizer Sanitizer
+
+@{
+    ViewData["Title"] = "Ticket Details";
+}
+
+<div class="container-fluid">
+    <h1 class="display-5">
+        @ViewData["Title"]
+    </h1>
+
+    @* Ticket Title *@
+    <div class="row">
+        <p><strong>Title: </strong>@Model.Title</p>    
+    </div>
+    @* Additional Details (assigned, priority, due date) *@
+    <div class="row">
+        <div class="col-auto">
+            <p><strong>Assigned to: </strong> @(Model.AssignedUser?.UserName ?? "Unassigned")</p>
+        </div>
+        <div class="col-auto">
+            <p><strong>Priority: </strong> @Model.Priority</p>
+        </div>
+        <div class="col-auto">
+            <p><strong>Due Date: </strong> @(Model.DueDate?.ToString("MM/dd/yyyy") ?? "None")</p>
+        </div>
+    </div>
+    @* Description *@
+    <div class="row">
+        <p><strong>Description:</strong></p>
+
+        <div class="ql-snow">
+            <div class="ql-editor ticket-desc-details">
+                @Html.Raw(Sanitizer.Sanitize(Model.Description))
+            </div>
+        </div>
+    </div> @* End description*@
+</div> @* End container div*@

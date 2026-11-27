@@ -76,3 +76,9 @@
 
 @* Partial for Create Modal *@
 <partial name="_CreateTicketModal" model="new Ticket()" />
+
+@* Quill text-editor styling and src imports *@
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="~/js/text-editor.js" asp-append-version="true"></script>
+}
