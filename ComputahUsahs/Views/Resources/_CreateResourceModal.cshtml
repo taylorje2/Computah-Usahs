@@ -1,0 +1,67 @@
+@model Resource
+@using ComputahUsahs.Models.Enums
+
+@* Modal for creating/adding a resource *@
+<div class="modal fade" id="createResourceModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Add Resource</h5>
+
+                @* X button for closing the modal *@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div> @* End header*@
+
+            <form asp-controller="Resources" asp-action="Create" method="post" enctype="multipart/form-data">
+                <input asp-for="ProjectId" type="hidden" />
+                <div class="modal-body">
+                    @* resource title *@
+                    <div class="row mb-3 ms-1 me-2 fs-5">
+                        <div class="col-sm-1">
+                            <label asp-for="Title" class="form-label">Title:</label>
+                        </div>
+                        <div class="col">
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Type" for="resourceType" class="form-label fs-5">Resource Type:</label>
+                        <select asp-for="Type" asp-items="Html.GetEnumSelectList<ResourceType>()" class="form-select" id="resourceType"></select>
+                    </div>
+                    <div class="fs-5">
+                        <p>Enter a URL or select a file based on the resource type.</p>
+                    </div>
+                    @* resource url *@
+                    <div class="mb-3" id="resourceUrl">
+                        <label asp-for="URL" class="form-label fs-5">URL:</label>
+                        <input asp-for="URL" type="url" class="form-control" />
+                        <span asp-validation-for="URL" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="resourceFile" class="form-label fs-5">File:</label>
+                        <input type="file" name="file" id="resourceFile" class="form-control" />
+                    </div>
+
+                    @* resource description *@
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fs-5">Description:</label>
+                        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div> @* End modal body*@
+
+                @* Save/Cancel buttons *@
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">
+                        Save <i class="bi bi-floppy"></i>
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div> @* End content div*@
+    </div> @* End dialog div*@
+</div> @* End main div*@

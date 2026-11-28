@@ -1,0 +1,75 @@
+@model ICollection<Resource>
+@using ComputahUsahs.Models.Enums
+
+@{
+    ViewData["Title"] = "Project Resources";
+}
+
+<div class="container">
+    <h1 class="display-5 text-center">Project Resources</h1>
+    @* Add resource *@
+    <div class="row">
+        @* Button to add a new resource. Create modal logic found in _CreateResourceModal.cshtml *@
+        <div class="col text-end">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createResourceModal">
+                Add Resource <i class="bi bi-plus"></i>
+            </button>
+        </div>
+    </div> @* End create resource *@
+
+    @* Resource Table *@
+    <div class="table-responsive shadow p-3 mt-3 mb-5 bg-body rounded ms-4 me-4">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Date Added</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var resource in Model)
+                {
+                    <tr>
+                        @* Create link from resource title *@
+                        <td>
+                            @if (resource.Type == ResourceType.Link)
+                            {
+                                <a href="@resource.URL" target="_blank" rel="noopener noreferrer">
+                                    @resource.Title
+                                </a>
+                            }
+                            else if (resource.Type == ResourceType.File)
+                            {
+                                <a asp-controller="Resources" asp-action="Download" asp-route-id="@resource.Id">
+                                    @resource.Title
+                                </a>
+                            }
+                        </td>
+                        <td>@resource.Description</td>
+                        <td>@resource.DateAdded.ToString("MM/dd/yyyy")</td>
+                        <td class="text-end">
+                            @* Edit button *@
+                            <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#editResourceModal-@resource.Id">
+                                <i class="bi bi-pencil-fill"></i>
+                            </button>
+
+                            @* Delete button *@
+                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteResourceModal-@resource.Id">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div> @* End table div *@
+</div> @* End main container*@
+
+@* Edit and Delete Resource modals *@
+@foreach (var resource in Model)
+{
+    <partial name="_EditResourceModal" model="resource" />
+    <partial name="_DeleteResourceModal" model="resource" />
+}
