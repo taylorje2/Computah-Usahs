@@ -67,6 +67,9 @@
     </div> @* End table div *@
 </div> @* End main container*@
 
+@* Create Resource Modal *@
+<partial name="_CreateResourceModal" model='new Resource { ProjectId = (int)ViewData["ProjectId"]! }' />
+
 @* Edit and Delete Resource modals *@
 @foreach (var resource in Model)
 {

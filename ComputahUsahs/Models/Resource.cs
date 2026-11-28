@@ -9,6 +9,7 @@ public class Resource
 
     [Required, StringLength(100)]
     public string Title { get; set; } = string.Empty;
+    [EnumDataType(typeof(ResourceType))]
     public ResourceType Type { get; set; } = ResourceType.Link;
     [Url]
     public string? URL { get; set; } = string.Empty;
@@ -17,6 +18,6 @@ public class Resource
     public long? FileSize { get; set; }
     public string? Description { get; set; } = string.Empty;
     public int ProjectId { get; set; }
-    public Project Project { get; set; } = null!;
+    public Project? Project { get; set; } = null!;
     public DateTime DateAdded { get; set; } = DateTime.UtcNow;
 }

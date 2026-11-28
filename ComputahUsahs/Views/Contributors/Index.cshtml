@@ -3,6 +3,7 @@
 
 @{
     ViewData["Title"] = "Project Contributors";
+    var isOwner = (bool)ViewData["IsOwner"]!;
 }
 
 <div class="container">
@@ -13,9 +14,14 @@
     </div>
     <div class="row">
         <div class="col text-end">
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#inviteContributorModal">
-                Invite Contributor <i class="bi bi-person-fill-add"></i>
-            </button>
+            @if (isOwner)
+            {
+                <button type="button" class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#inviteContributorModal">
+                    Invite Contributor <i class="bi bi-person-fill-add"></i>
+                </button>
+            }
         </div>
     </div>
     <div class="table-responsive shadow p-3 mt-3 mb-5 bg-body rounded ms-4 me-4">
@@ -36,7 +42,7 @@
                             <td>@contributor.ContributorRole</td>
                             <td>@contributor.DateAdded.ToString("MM/dd/yyyy")</td>
                             <td class="text-end">
-                                @if (contributor.ContributorRole != ContributorRole.Owner)
+                                @if (isOwner && contributor.ContributorRole != ContributorRole.Owner)
                                 {
                                     <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#removeContributorModal-@contributor.UserId">
                                         Remove <i class="bi bi-trash3"></i>
@@ -52,11 +58,16 @@
 
 @foreach (var contributor in Model)
 {
-    if (contributor.ContributorRole != ContributorRole.Owner)
+    if (isOwner && contributor.ContributorRole != ContributorRole.Owner)
     {
         <partial name="_RemoveContributorModal" model="contributor" />
     }
 }
+
+    @if (isOwner)
+    {
+        <partial name="_InviteContributorModal" model='new Invitation { ProjectId = (int)ViewData["ProjectId"]! }' />
+    }
 
 @* Src for copying invite code to clipboard *@
 @section Scripts {

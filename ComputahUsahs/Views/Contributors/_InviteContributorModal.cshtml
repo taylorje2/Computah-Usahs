@@ -12,28 +12,25 @@
             </div> @* End header div*@
             
             @* Invite code generation form *@
-            <form asp-controller="Invitations" asp-action="Create" method="post">
+            <form id="inviteForm" method="post" data-api-base="@ViewData["ApiBase"]">
+                @Html.AntiForgeryToken()
                 <input asp-for="ProjectId" type="hidden" id="inviteProjectId" />
                 <div class="modal-body">
                     <p class="fs-5">Generate invitation code to invite contributors to the project.</p>
 
                     <button type="submit" class="btn btn-primary mb-3" id="codeGenerator">Generate Code <i class="bi bi-arrow-counterclockwise"></i></button>
-                    
-                    @if (!string.IsNullOrEmpty(Model.Code))
-                    {
+                    <div id="invitationResult" class="d-none">
                         <label class="form-label">Invitation Code:</label>
                         <div class="input-group">
-                            <input asp-for="Code"
-                                class="form-control"
-                                id="invitationCode"
-                                readonly />
-                            
-                            @* Logic in invitation.js *@
+                            <input asp-for="Code" class="form-control" id="invitationCode" readonly />
                             <button type="button" class="btn btn-outline-secondary" id="copyCode">
                                 Copy <i class="bi bi-clipboard"></i>
                             </button>
                         </div>
-                    }
+                        <small class="text-muted">Expires in seven days.</small>
+                    </div>
+
+                    <div id="inviteError" class="text-danger mt-2" role="alert"></div>
                 </div> @* End body *@
 
                 @* close button *@
