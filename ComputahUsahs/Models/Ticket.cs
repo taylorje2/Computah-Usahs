@@ -1,5 +1,6 @@
 using ComputahUsahs.Models.Enums;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace ComputahUsahs.Models;
 
@@ -14,9 +15,11 @@ public class Ticket
     public string? Description { get; set; } = string.Empty;
 
     // Defaults to backlog when ticket is first created
+    [EnumDataType(typeof(TicketStatus))]
     public TicketStatus Status { get; set; } = TicketStatus.Backlog;
 
     // Defaults to low priority when ticket is first created
+    [EnumDataType(typeof(TicketPriority))]
     public TicketPriority Priority { get; set; } = TicketPriority.Low;
 
     public DateTime DateCreated { get; set; } = DateTime.UtcNow;
@@ -25,9 +28,11 @@ public class Ticket
 
     public int ProjectId { get; set; }
 
-    public Project Project { get; set; } = null!;
+    [JsonIgnore]
+    public Project? Project { get; set; } = null!;
 
     public string? AssignedUserId { get; set; }
-
+    
+    [JsonIgnore]
     public User? AssignedUser { get; set; }
 }

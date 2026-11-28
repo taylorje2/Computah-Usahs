@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using ComputahUsahs.Data;
 using ComputahUsahs.Models;
 using ComputahUsahs.Services;
+using Microsoft.AspNetCore.DataProtection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,11 +15,22 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(
+        Path.Combine(builder.Environment.ContentRootPath, "../SharedKeys")))
+    .SetApplicationName("ComputahUsahs");
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.Name = ".ComputahUsahs.Auth";
+    options.Cookie.Path = "/";
+});
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
 builder.Services.AddScoped<IContributorRepository, ContributorRepository>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IResourceRepository, ResourceRepository>();
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 builder.Services.AddScoped<RichTextSanitizer>();
 var app = builder.Build();
 

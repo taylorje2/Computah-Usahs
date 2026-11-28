@@ -3,6 +3,7 @@ using ComputahUsahs.Data;
 using ComputahUsahs.Services;
 using ComputahUsahs.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,18 +19,30 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(
+        Path.Combine(builder.Environment.ContentRootPath, "../SharedKeys")))
+    .SetApplicationName("ComputahUsahs");
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.Name = ".ComputahUsahs.Auth";
+    options.Cookie.Path = "/";
+});
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
 builder.Services.AddScoped<IContributorRepository, ContributorRepository>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IResourceRepository, ResourceRepository>();
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 builder.Services.AddScoped<RichTextSanitizer>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("MvcClient", policy =>
     {
         policy.WithOrigins("http://localhost:5290")
-        .AllowAnyHeader()
-        .AllowAnyMethod();
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 var app = builder.Build();

@@ -14,7 +14,7 @@
 
 }
 
-<div class="container-fluid" data-api-base="@ViewData["ApiBase"]">
+<div class="container-fluid" data-api-base="@ViewData["ApiBase"]" data-project-id="@ViewData["ProjectId"]">
     <div class="row">
         @* Insert project name variable for header *@
         <h1 class="display-3 text-center"><strong>Ticket Tracker</strong></h1>
@@ -28,54 +28,67 @@
         </div>
     </div>
     <div class="row">
+        <div id="pageError" class="text-danger" role="alert"></div>
         @* Backlog Column *@
         <div class="col-3">
-            <h4 class="display-5 text-center">Backlog (@backlog.Count())</h4>
+            <h4 class="display-5 text-center">
+                Backlog (<span id="backlogCount">@backlog.Count()</span>)
+            </h4>
 
-            @foreach (var ticket in backlog)
-            {
-                @* Partial from _TicketCard.cshtml *@
-                <partial name="_TicketCard" model="ticket" />
-            }
+            <div id="backlogTickets">
+                @foreach (var ticket in backlog)
+                {
+                    <partial name="_TicketCard" model="ticket" />
+                }
+            </div>
         </div> @* End Backlog *@
 
         @* Active Column *@
         <div class="col-3">
-            <h4 class="display-5 text-center">Active (@active.Count())</h4>
+            <h4 class="display-5 text-center">
+                Active (<span id="activeCount">@active.Count()</span>)
+            </h4>
 
-            @foreach (var ticket in active)
-            {
-                @* Partial from _TicketCard.cshtml *@
-                <partial name="_TicketCard" model="ticket" />
-            }
+            <div id="activeTickets">
+                @foreach (var ticket in active)
+                {
+                    <partial name="_TicketCard" model="ticket" />
+                }
+            </div>
         </div> @* End Active *@
 
         @* Resolved Column *@
-        <div class="col-3"> 
-            <h4 class="display-5 text-center">Resolved (@resolved.Count())</h4>
+        <div class="col-3">
+            <h4 class="display-5 text-center">
+                Resolved (<span id="resolvedCount">@resolved.Count()</span>)
+            </h4>
 
-            @foreach (var ticket in resolved)
-            {
-                @* Partial from _TicketCard.cshtml *@
-                <partial name="_TicketCard" model="ticket" />
-            }
+            <div id="resolvedTickets">
+                @foreach (var ticket in resolved)
+                {
+                    <partial name="_TicketCard" model="ticket" />
+                }
+            </div>
         </div> @* End Resolved *@
 
         @* Closed Column *@
         <div class="col-3">
-            <h4 class="display-5 text-center">Closed (@closed.Count())</h4>
+            <h4 class="display-5 text-center">
+                Closed (<span id="closedCount">@closed.Count()</span>)
+            </h4>
 
-            @foreach (var ticket in closed)
-            {
-                @* Partial from _TicketCard.cshtml *@
-                <partial name="_TicketCard" model="ticket" />
-            }
+            <div id="closedTickets">
+                @foreach (var ticket in closed)
+                {
+                    <partial name="_TicketCard" model="ticket" />
+                }
+            </div>
         </div> @* End Closed *@
     </div>
 </div>
 
 @* Partial for Create Modal *@
-<partial name="_CreateTicketModal" model="new Ticket()" />
+<partial name="_CreateTicketModal" model='new Ticket { ProjectId = (int)ViewData["ProjectId"]! }' />
 
 @* Quill text-editor styling and src imports *@
 @section Scripts {

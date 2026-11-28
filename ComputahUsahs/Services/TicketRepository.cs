@@ -59,6 +59,7 @@ public class TicketRepository : ITicketRepository
         updateTicket.Title = updatedTicket.Title;
         updateTicket.Description = updatedTicket.Description;
         updateTicket.Priority = updatedTicket.Priority;
+        updateTicket.AssignedUserId = updatedTicket.AssignedUserId;
         updateTicket.DueDate = updatedTicket.DueDate;
         updateTicket.Status = updatedTicket.Status;
 

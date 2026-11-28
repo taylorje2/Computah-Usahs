@@ -21,6 +21,7 @@ public class KanbanController : Controller
     [HttpGet, AllowAnonymous]
     public async Task<IActionResult> Index(int projectId)
     {
+        ViewData["ProjectId"] = projectId;
         ViewData["ApiBase"] = _config["TicketApi:BaseAddress"];
         var tickets = await _ticketRepo.ReadAllAsync(projectId);
 

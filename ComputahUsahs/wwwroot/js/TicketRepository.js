@@ -5,7 +5,10 @@ export default class TicketRepository {
     }
 
     async #send(path = "", options = {}) {
-        const response = await fetch(`${this.#baseAddress}${path}`, options);
+        const response = await fetch(`${this.#baseAddress}${path}`, {
+            ...options,
+            credentials: "include"
+        });
         if (!response.ok) {
             const detail = await response.text();
             throw new Error(`HTTP ${response.status} ${response.statusText}: ${detail}`);
