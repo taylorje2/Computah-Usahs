@@ -1,0 +1,6 @@
+@ComputahUsahsAPI_HostAddress = http://localhost:5188
+
+GET {{ComputahUsahsAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
