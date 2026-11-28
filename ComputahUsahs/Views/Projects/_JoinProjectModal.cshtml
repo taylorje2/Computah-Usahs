@@ -1,0 +1,33 @@
+@* Modal for joining a project with an invitation code. Posts to the existing Invitations/Join action *@
+<div class="modal fade" id="joinProjectModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Join Project</h5>
+
+                @* X button for closing the modal *@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form asp-controller="Invitations" asp-action="Join" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="joinCode" class="form-label">Invitation Code</label>
+                        <input type="text"
+                               name="code"
+                               id="joinCode"
+                               class="form-control"
+                               maxlength="6"
+                               autocomplete="off"
+                               required />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Join Project</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

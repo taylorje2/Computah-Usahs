@@ -1,0 +1,101 @@
+@model DashboardView
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container">
+    <div class="row">
+        <h1 class="display-5 text-center">@ViewData["Title"]</h1>
+    </div>
+
+    <div class="row">
+        <div class="col text-end">
+            @* Opens the join modal from _JoinProjectModal.cshtml *@
+            <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#joinProjectModal">
+                Join Project <i class="bi bi-box-arrow-in-right"></i>
+            </button>
+            <a asp-controller="Projects" asp-action="Create" class="btn btn-primary">
+                New Project <i class="bi bi-plus"></i>
+            </a>
+        </div>
+    </div>
+
+    @* Owned projects *@
+    <h2 class="fs-4 mt-4 ms-4">My Projects</h2>
+    <div class="table-responsive shadow p-3 mt-2 mb-4 bg-body rounded ms-4 me-4">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Date Created</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var project in Model.Owned)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id">@project.Title</a>
+                        </td>
+                        <td>@project.Description</td>
+                        <td>@project.DateCreated.ToString("MM/dd/yyyy")</td>
+                        <td class="text-end">
+                            <a asp-controller="Kanban" asp-action="Index" asp-route-projectId="@project.Id" class="btn btn-primary">
+                                Open <i class="bi bi-kanban"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Owned.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">You do not own any projects yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @* Joined projects *@
+    <h2 class="fs-4 ms-4">Joined Projects</h2>
+    <div class="table-responsive shadow p-3 mt-2 mb-5 bg-body rounded ms-4 me-4">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Owner</th>
+                    <th scope="col">Date Created</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var project in Model.Joined)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id">@project.Title</a>
+                        </td>
+                        <td>@project.Owner.UserName</td>
+                        <td>@project.DateCreated.ToString("MM/dd/yyyy")</td>
+                        <td class="text-end">
+                            <a asp-controller="Kanban" asp-action="Index" asp-route-projectId="@project.Id" class="btn btn-primary">
+                                Open <i class="bi bi-kanban"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Joined.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">You have not joined any projects. Use Join Project with an invitation code.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<partial name="_JoinProjectModal" />

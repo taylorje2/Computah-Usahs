@@ -1,0 +1,30 @@
+@model int
+
+@* Project tabs. _Layout renders this whenever an action sets ViewData["ProjectId"] *@
+@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string controller) => current == controller ? "active" : "";
+}
+
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+        <a class="nav-link @Active("Projects")" asp-controller="Projects" asp-action="Details" asp-route-id="@Model">
+            @(ViewData["ProjectTitle"] ?? "Project")
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @Active("Kanban")" asp-controller="Kanban" asp-action="Index" asp-route-projectId="@Model">
+            Ticket Tracker
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @Active("Contributors")" asp-controller="Contributors" asp-action="Index" asp-route-projectId="@Model">
+            Contributors
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @Active("Resources")" asp-controller="Resources" asp-action="Index" asp-route-projectId="@Model">
+            Resources
+        </a>
+    </li>
+</ul>

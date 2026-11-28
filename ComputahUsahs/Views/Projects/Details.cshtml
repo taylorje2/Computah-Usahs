@@ -1,0 +1,40 @@
+@model Project
+
+@{
+    ViewData["Title"] = Model.Title;
+    var isOwner = (bool)ViewData["IsOwner"]!;
+}
+
+<div class="container">
+    <div class="row">
+        <h1 class="display-5 text-center">@Model.Title</h1>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <p><strong>Created: </strong>@Model.DateCreated.ToString("MM/dd/yyyy")</p>
+            <p><strong>Description:</strong></p>
+            <p>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description." : Model.Description)</p>
+        </div>
+    </div>
+
+    @* Owner-only actions. The controller enforces this too *@
+    @if (isOwner)
+    {
+        <div class="row">
+            <div class="col">
+                <a asp-controller="Projects" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                    Edit <i class="bi bi-pencil-fill"></i>
+                </a>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteProjectModal">
+                    Delete <i class="bi bi-trash3"></i>
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@if (isOwner)
+{
+    <partial name="_DeleteProjectModal" model="Model" />
+}

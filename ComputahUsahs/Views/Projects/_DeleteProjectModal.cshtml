@@ -1,0 +1,33 @@
+@model Project
+
+@* Modal for deleting a project *@
+<div class="modal fade" id="deleteProjectModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Delete Project</h5>
+
+                @* X button for closing the modal *@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form asp-controller="Projects" asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <div class="modal-body">
+                    <p class="fs-5">
+                        Are you sure you want to delete <strong>@Model.Title</strong>?
+                        All of its tickets, contributors, resources and invitations will be deleted too.
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">
+                        Delete <i class="bi bi-trash3"></i>
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
