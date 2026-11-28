@@ -5,15 +5,26 @@ export default class TicketRepository {
     }
 
     async #send(path = "", options = {}) {
+        const token = document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+        ).value;
+
         const response = await fetch(`${this.#baseAddress}${path}`, {
             ...options,
-            credentials: "include"
+            credentials: "include",
+            headers: {
+                ...options.headers,
+                "RequestVerificationToken": token
+            }
         });
+
         if (!response.ok) {
             const detail = await response.text();
             throw new Error(`HTTP ${response.status} ${response.statusText}: ${detail}`);
         }
+
         if (response.status === 204) return null;
+
         return response.json();
     }
 

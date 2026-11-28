@@ -1,6 +1,10 @@
 @model Ticket
 @using ComputahUsahs.Models.Enums
 
+@{
+    var contributors = ViewData["Contributors"] as ICollection<Contributor>;
+}
+
 @* Modal for creating a ticket in Kanban *@
 <div class="modal fade" id="createTicketModal" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -33,6 +37,16 @@
                             <label asp-for="AssignedUserId" class="form-label fs-5">Assigned User:</label>
                             <select asp-for="AssignedUserId" class="form-select">
                                 <option value="">Unassigned</option>
+
+                                @if (contributors != null)
+                                {
+                                    foreach (var contributor in contributors)
+                                    {
+                                        <option value="@contributor.UserId">
+                                            @contributor.User.UserName
+                                        </option>
+                                    }
+                                }
                             </select>
                         </div>
 

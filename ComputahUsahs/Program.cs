@@ -32,6 +32,11 @@ builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IResourceRepository, ResourceRepository>();
 builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 builder.Services.AddScoped<RichTextSanitizer>();
+builder.Services.AddAntiforgery(options =>
+{
+    options.Cookie.Name = ".ComputahUsahs.Antiforgery";
+    options.HeaderName = "RequestVerificationToken";
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -25,9 +25,9 @@ public class TicketsController : ControllerBase
     }
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-    private async Task<bool> CanAccessProjectAsync(int projectId)
+    private async Task<bool> CanAccessProjectAsync(int projectId, string? userId)
     {
-        if (CurrentUserId == null)
+        if (userId == null)
         {
             return false;
         }
@@ -39,18 +39,18 @@ public class TicketsController : ControllerBase
             return false;
         }
 
-        if (project.OwnerId == CurrentUserId)
+        if (project.OwnerId == userId)
         {
             return true;
         }
 
-        return await _contributorRepo.StatusAsync(CurrentUserId, projectId);
+        return await _contributorRepo.StatusAsync(userId, projectId);
     }
 
     [HttpGet("project/{projectId:int}")]
     public async Task<ActionResult<ICollection<Ticket>>> GetAll(int projectId)
     {
-        if (!await CanAccessProjectAsync(projectId))
+        if (!await CanAccessProjectAsync(projectId, CurrentUserId))
         return Forbid();
         var tickets = await _repository.ReadAllAsync(projectId);
         return Ok(tickets);
@@ -64,16 +64,17 @@ public class TicketsController : ControllerBase
         if (ticket is null)
             return NotFound();
 
-        if (!await CanAccessProjectAsync(ticket.ProjectId))
+        if (!await CanAccessProjectAsync(ticket.ProjectId, CurrentUserId))
             return Forbid();
 
         return Ok(ticket);
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<ActionResult<Ticket>> Create([FromBody] Ticket newTicket)
     {
-        if (!await CanAccessProjectAsync(newTicket.ProjectId))
+        if (!await CanAccessProjectAsync(newTicket.ProjectId, CurrentUserId))
             return Forbid();
 
         newTicket.Id = 0;
@@ -82,12 +83,21 @@ public class TicketsController : ControllerBase
 
         newTicket.Description = _sanitizer.Sanitize(newTicket.Description);
 
+        if (newTicket.AssignedUserId != null)
+        {
+            if (!await CanAccessProjectAsync(newTicket.ProjectId, newTicket.AssignedUserId))
+            {
+                return BadRequest("Invalid assigned user.");
+            }
+        }
+
         var created = await _repository.CreateAsync(newTicket);
 
         return CreatedAtRoute("GetTicketById", new { id = created.Id }, created);
     }
 
     [HttpPut("{id:int}")]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Update(int id, [FromBody] Ticket updatedTicket)
     {
         updatedTicket.Description = _sanitizer.Sanitize(updatedTicket.Description);
@@ -97,15 +107,24 @@ public class TicketsController : ControllerBase
         if (ticket is null)
             return NotFound();
 
-        if (!await CanAccessProjectAsync(ticket.ProjectId))
+        if (!await CanAccessProjectAsync(ticket.ProjectId, CurrentUserId))
             return Forbid();
 
+        if (updatedTicket.AssignedUserId != null)
+        {
+            if (!await CanAccessProjectAsync(ticket.ProjectId, updatedTicket.AssignedUserId))
+            {
+                return BadRequest("Invalid assigned user.");
+            }
+        }
+        
         var success = await _repository.UpdateAsync(id, updatedTicket);
 
         return success ? NoContent() : NotFound();
     }
 
     [HttpDelete("{id:int}")]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)
     {
         var ticket = await _repository.ReadAsync(id);
@@ -113,7 +132,7 @@ public class TicketsController : ControllerBase
         if (ticket is null)
             return NotFound();
 
-        if (!await CanAccessProjectAsync(ticket.ProjectId))
+        if (!await CanAccessProjectAsync(ticket.ProjectId, CurrentUserId))
             return Forbid();
 
         var deleted = await _repository.DeleteAsync(id);

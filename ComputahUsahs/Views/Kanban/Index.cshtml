@@ -17,7 +17,7 @@
 <div class="container-fluid" data-api-base="@ViewData["ApiBase"]" data-project-id="@ViewData["ProjectId"]">
     <div class="row">
         @* Insert project name variable for header *@
-        <h1 class="display-3 text-center"><strong>Ticket Tracker</strong></h1>
+        <h1 class="display-3 text-center"><strong>@ViewData["ProjectTitle"] - Ticket Tracker</strong></h1>
     </div>
     <div class="row">
         @* Button to add a new ticket to the Kanban. Opens create modal from _CreateTicketModal.cshtml *@

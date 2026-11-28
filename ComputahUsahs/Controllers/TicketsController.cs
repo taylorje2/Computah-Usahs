@@ -11,43 +11,117 @@ namespace ComputahUsahs.Controllers;
 public class TicketsController : Controller
 {
     private readonly ITicketRepository _ticketRepo;
+    private readonly IProjectRepository _projectRepo;
+    private readonly IContributorRepository _contributorRepo;
+    private readonly RichTextSanitizer _sanitizer;
+    private readonly IConfiguration _config;
 
-    // private readonly IProjectRepository _projectRepo;
-    /*Add to constructor:
-        IProjectRepository projectRepo
-        _projectRepo = projectRepo;*/
-
-    public TicketsController(ITicketRepository ticketRepo)
+    public TicketsController(ITicketRepository ticketRepo, IProjectRepository projectRepo, IContributorRepository contributorRepo, RichTextSanitizer sanitizer, IConfiguration config)
     {
         _ticketRepo = ticketRepo;
+        _projectRepo = projectRepo;
+        _contributorRepo = contributorRepo;
+        _sanitizer = sanitizer;
+        _config = config;
     }
 
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+    private async Task<bool> CanAccessProjectAsync(int projectId, string? userId)
+    {
+        if (userId == null)
+        {
+            return false;
+        }
+
+        var project = await _projectRepo.ReadAsync(projectId);
+
+        if (project == null)
+        {
+            return false;
+        }
+
+        if (project.OwnerId == userId)
+        {
+            return true;
+        }
+
+        return await _contributorRepo.StatusAsync(userId, projectId);
+    }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Ticket ticket)
     {
-        return View();
+        if (!await CanAccessProjectAsync(ticket.ProjectId, CurrentUserId))
+        {
+            return Forbid();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        ticket.Id = 0;
+        ticket.DateCreated = DateTime.UtcNow;
+        ticket.Description = _sanitizer.Sanitize(ticket.Description);
+
+        if (ticket.AssignedUserId != null)
+        {
+            if (!await CanAccessProjectAsync(ticket.ProjectId, ticket.AssignedUserId))
+            {
+                return BadRequest("Invalid assigned user.");
+            }
+        }
+
+        await _ticketRepo.CreateAsync(ticket);
+
+        return RedirectToAction("Index", "Kanban", new { projectId = ticket.ProjectId });
     }
 
     [HttpGet]
     public async Task<IActionResult> Details(int id)
     {
-        return View();
-    }
+        var ticket = await _ticketRepo.ReadAsync(id);
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id)
-    {
-        return View();
+        if (ticket == null)
+        {
+            return NotFound();
+        }
+
+        if (!await CanAccessProjectAsync(ticket.ProjectId, CurrentUserId))
+        {
+            return Forbid();
+        }
+
+        var contributors = await _contributorRepo.ReadAllAsync(ticket.ProjectId);
+
+        ViewData["Contributors"] = contributors;
+
+        ViewData["ApiBase"] = _config["TicketApi:BaseAddress"];
+
+        return View(ticket);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)
     {
-        return View();
+        var ticket = await _ticketRepo.ReadAsync(id);
+
+        if (ticket == null)
+        {
+            return NotFound();
+        }
+
+        if (!await CanAccessProjectAsync(ticket.ProjectId, CurrentUserId))
+        {
+            return Forbid();
+        }
+
+        await _ticketRepo.DeleteAsync(id);
+
+        return RedirectToAction("Index", "Kanban", new { projectId = ticket.ProjectId });
     }
 }

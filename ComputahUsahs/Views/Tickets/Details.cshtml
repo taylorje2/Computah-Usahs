@@ -5,7 +5,7 @@
     ViewData["Title"] = "Ticket Details";
 }
 
-<div class="container-fluid">
+<div class="container-fluid" data-api-base="@ViewData["ApiBase"]">
     <h1 class="display-5">
         @ViewData["Title"]
     </h1>
@@ -61,4 +61,5 @@
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <script src="~/js/text-editor.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/tickets.js" asp-append-version="true"></script>
 }
