@@ -17,8 +17,29 @@ html {
   min-height: 100%;
 }
 
+/* Back ground */
 body {
-  margin-bottom: 60px;
+  background-image: linear-gradient(
+        rgba(0, 0, 0, 0.25),
+        rgba(0, 0, 0, 0.25)
+    ), url('../images/bg.avif');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Main content bg */
+.main-content {
+    background-color: rgba(36, 36, 43, 0.80);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -40,4 +61,35 @@ body {
 .navbar .navbar-brand:hover,
 .navbar .btn-link:hover {
     color: #66deee !important;
+}
+
+/* Account Navigation */
+.account-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.account-nav .account-icon {
+    color: white;
+    font-size: 1.8rem;
+    padding: 8px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.account-nav .account-icon:hover {
+    color: #872338;
+    transform: translateY(-2px);
+}
+
+.account-nav form {
+    margin: 0;
+}
+
+.account-nav button.account-icon {
+    border: none;
+    background: transparent;
+    cursor: pointer;
 }
