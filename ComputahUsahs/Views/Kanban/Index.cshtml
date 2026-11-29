@@ -1,11 +1,11 @@
+@* Summary: Shows the tickets as a Kanban board. *@
 @model ICollection<Ticket>
 @using ComputahUsahs.Models.Enums
 
 @{
-    @* ADD PROJECT NAME BESIDE KANBAN *@
     ViewData["Title"] = "Kanban";
 
-    @* Ticket status categories *@
+    @* Summary: Puts tickets into the different status groups. *@
     var backlog = Model.Where(t => t.Status == TicketStatus.Backlog);
     var active = Model.Where(t => t.Status == TicketStatus.Active);
     var resolved = Model.Where(t => t.Status == TicketStatus.Resolved);
@@ -16,11 +16,10 @@
 
 <div class="container-fluid" data-api-base="@ViewData["ApiBase"]" data-project-id="@ViewData["ProjectId"]">
     <div class="row">
-        @* Insert project name variable for header *@
         <h1 class="display-3 text-center"><strong>@ViewData["ProjectTitle"] - Ticket Tracker</strong></h1>
     </div>
     <div class="row">
-        @* Button to add a new ticket to the Kanban. Opens create modal from _CreateTicketModal.cshtml *@
+        @* Summary: Button that opens the create-ticket modal. *@
         <div class="col text-end">
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTicketModal">
                 New Ticket <i class="bi bi-plus"></i>
@@ -29,7 +28,7 @@
     </div>
     <div class="row">
         <div id="pageError" class="text-danger" role="alert"></div>
-        @* Backlog Column *@
+        @* Summary: Shows tickets in the Backlog column. *@
         <div class="col-3">
             <h4 class="display-5 text-center">
                 Backlog (<span id="backlogCount">@backlog.Count()</span>)
@@ -41,9 +40,9 @@
                     <partial name="_TicketCard" model="ticket" />
                 }
             </div>
-        </div> @* End Backlog *@
+        </div>
 
-        @* Active Column *@
+        @* Summary: Shows tickets in the Active column. *@
         <div class="col-3">
             <h4 class="display-5 text-center">
                 Active (<span id="activeCount">@active.Count()</span>)
@@ -55,9 +54,9 @@
                     <partial name="_TicketCard" model="ticket" />
                 }
             </div>
-        </div> @* End Active *@
+        </div>
 
-        @* Resolved Column *@
+        @* Summary: Shows tickets in the Resolved column. *@
         <div class="col-3">
             <h4 class="display-5 text-center">
                 Resolved (<span id="resolvedCount">@resolved.Count()</span>)
@@ -69,9 +68,9 @@
                     <partial name="_TicketCard" model="ticket" />
                 }
             </div>
-        </div> @* End Resolved *@
+        </div>
 
-        @* Closed Column *@
+        @* Summary: Shows tickets in the Closed column. *@
         <div class="col-3">
             <h4 class="display-5 text-center">
                 Closed (<span id="closedCount">@closed.Count()</span>)
@@ -83,14 +82,14 @@
                     <partial name="_TicketCard" model="ticket" />
                 }
             </div>
-        </div> @* End Closed *@
+        </div>
     </div>
 </div>
 
-@* Partial for Create Modal *@
+@* Summary: Shows the create-ticket modal for this project. *@
 <partial name="_CreateTicketModal" model='new Ticket { ProjectId = (int)ViewData["ProjectId"]! }' />
 
-@* Quill text-editor styling and src imports *@
+@* Summary: Loads Quill and the text-editor script. *@
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <script src="~/js/text-editor.js" asp-append-version="true"></script>

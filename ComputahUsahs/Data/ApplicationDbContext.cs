@@ -4,19 +4,49 @@ using ComputahUsahs.Models;
 
 namespace ComputahUsahs.Data;
 
+/// <summary>
+/// Database context for the application's tables and relationships.
+/// </summary>
 public class ApplicationDbContext : IdentityDbContext<User>
 {
+    /// <summary>
+    /// Constructor for the database context.
+    /// </summary>
+    /// <param name="options">The context options.</param>
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
         
     }
    
+    /// <summary>
+    /// Projects table
+    /// </summary>
     public DbSet<Project> Projects => Set<Project>();
+
+    /// <summary>
+    /// Tickets table
+    /// </summary>
     public DbSet<Ticket> Tickets => Set<Ticket>();
+
+    /// <summary>
+    /// Contributors table
+    /// </summary>
     public DbSet<Contributor> Contributors => Set<Contributor>();
+
+    /// <summary>
+    /// Invitations table
+    /// </summary>
     public DbSet<Invitation> Invitations => Set<Invitation>();
+
+    /// <summary>
+    /// Resources table
+    /// </summary>
     public DbSet<Resource> Resources => Set<Resource>();
 
+    /// <summary>
+    /// Sets up the database relationships and keys.
+    /// </summary>
+    /// <param name="builder">The model builder.</param>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -29,7 +59,7 @@ public class ApplicationDbContext : IdentityDbContext<User>
         builder.Entity<Ticket>()
             .HasOne(t => t.Project).WithMany(p => p.Tickets).HasForeignKey(t => t.ProjectId).OnDelete(DeleteBehavior.Cascade);
 
-        // Tickey -> AssignedUser
+        // Ticket -> AssignedUser
         builder.Entity<Ticket>()
             .HasOne(t => t.AssignedUser).WithMany().HasForeignKey(t => t.AssignedUserId).OnDelete(DeleteBehavior.SetNull);
 
@@ -53,6 +83,7 @@ public class ApplicationDbContext : IdentityDbContext<User>
         builder.Entity<Invitation>()
             .HasOne(i => i.Project).WithMany(p => p.Invitations).HasForeignKey(i => i.ProjectId).OnDelete(DeleteBehavior.Cascade);
 
+        // Invitation w/ code
         builder.Entity<Invitation>()
             .HasIndex(i => i.Code).IsUnique();
     }

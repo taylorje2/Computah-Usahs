@@ -6,9 +6,12 @@ using System.Security.Claims;
 namespace ComputahUsahs.Controllers;
 
 [Authorize]
+/// <summary>
+/// Controller for the Kanban page and project access.
+/// </summary>
 public class KanbanController : Controller
 {
-    // Ticket Repo
+    // Provides ticket persistence operations.
     private readonly ITicketRepository _ticketRepo;
     private readonly IProjectRepository _projectRepo;
     private readonly IContributorRepository _contributorRepo;
@@ -22,6 +25,11 @@ public class KanbanController : Controller
 
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
+    /// <summary>
+    /// Async for checking if the current user can access the project.
+    /// </summary>
+    /// <param name="projectId">The project ID.</param>
+    /// <returns>True if the user is allowed to access the project.</returns>
     private async Task<bool> CanAccessProjectAsync(int projectId)
     {
         if (CurrentUserId == null)
@@ -45,6 +53,11 @@ public class KanbanController : Controller
     }
 
     [HttpGet]
+    /// <summary>
+    /// Shows the Kanban page for a project.
+    /// </summary>
+    /// <param name="projectId">The project ID.</param>
+    /// <returns>The Kanban view or a forbidden result.</returns>
     public async Task<IActionResult> Index(int projectId)
     {
         if (!await CanAccessProjectAsync(projectId))

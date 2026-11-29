@@ -1,3 +1,6 @@
+/**
+ * @summary Repo for ticket API calls from the browser.
+ */
 export default class TicketRepository {
     #baseAddress;
     constructor(baseAddress) {

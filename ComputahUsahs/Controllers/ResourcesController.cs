@@ -8,12 +8,18 @@ using System.Security.Claims;
 namespace ComputahUsahs.Controllers;
 
 [Authorize]
+/// <summary>
+/// Controller for adding, viewing, editing, downloading, and deleting project resources.
+/// </summary>
 public class ResourcesController : Controller
 {
     private readonly IResourceRepository _resourceRepo;
     private readonly IProjectRepository _projectRepo;
     private readonly IContributorRepository _contributorRepo;
 
+    /// <summary>
+    /// Constructor for the resource, project, and contributor repos.
+    /// </summary>
     public ResourcesController(IResourceRepository resourceRepo, IProjectRepository projectRepo, IContributorRepository contributorRepo)
     {
         _resourceRepo = resourceRepo;
@@ -23,6 +29,11 @@ public class ResourcesController : Controller
 
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
+    /// <summary>
+    /// Async for checking if the current user can access the project.
+    /// </summary>
+    /// <param name="projectId">The project ID.</param>
+    /// <returns>True if the user is allowed to access the project.</returns>
     private async Task<bool> CanAccessProjectAsync(int projectId)
     {
         if (CurrentUserId == null)
@@ -46,6 +57,11 @@ public class ResourcesController : Controller
     }
 
     [HttpGet]
+    /// <summary>
+    /// Shows the resource page for a project.
+    /// </summary>
+    /// <param name="projectId">The project ID.</param>
+    /// <returns>The resource view or a forbidden result.</returns>
     public async Task<IActionResult> Index(int projectId)
     {
         if (!await CanAccessProjectAsync(projectId))
@@ -64,6 +80,12 @@ public class ResourcesController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Adds a link or file resource to a project.
+    /// </summary>
+    /// <param name="resource">The resource form values.</param>
+    /// <param name="file">The uploaded file, if this is a file resource.</param>
+    /// <returns>Redirects to the resource page or returns a validation error.</returns>
     public async Task<IActionResult> Create([Bind("Title,Type,URL,Description,ProjectId")] Resource resource, IFormFile? file)
     {
         if (!await CanAccessProjectAsync(resource.ProjectId))
@@ -112,6 +134,11 @@ public class ResourcesController : Controller
     }
 
     [HttpGet]
+    /// <summary>
+    /// Downloads a resource file.
+    /// </summary>
+    /// <param name="id">The resource ID.</param>
+    /// <returns>The file or an error result.</returns>
     public async Task<IActionResult> Download(int id)
     {
         var resource = await _resourceRepo.ReadAsync(id);
@@ -139,6 +166,12 @@ public class ResourcesController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Updates a resource's title, URL, or description.
+    /// </summary>
+    /// <param name="id">The resource ID.</param>
+    /// <param name="resource">The updated resource values.</param>
+    /// <returns>Redirects to the resource page or returns an error.</returns>
     public async Task<IActionResult> Edit(int id, [Bind("Title,URL,Description")] Resource resource)
     {
         var existing = await _resourceRepo.ReadAsync(id);
@@ -178,6 +211,11 @@ public class ResourcesController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Deletes a project resource.
+    /// </summary>
+    /// <param name="id">The resource ID.</param>
+    /// <returns>Redirects to the resource page or returns an error.</returns>
     public async Task<IActionResult> Delete(int id)
     {
         var resource = await _resourceRepo.ReadAsync(id);

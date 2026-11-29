@@ -1,3 +1,6 @@
+/**
+ * @summary Copies invitation codes and creates new invitation codes.
+ */
 const invitationCode = document.getElementById('invitationCode');
 const copyButton = document.getElementById('copyCode');
 

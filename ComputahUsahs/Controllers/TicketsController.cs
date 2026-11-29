@@ -8,6 +8,9 @@ using ComputahUsahs.Services;
 namespace ComputahUsahs.Controllers;
 
 [Authorize]
+/// <summary>
+/// Controller for creating, viewing, and deleting tickets.
+/// </summary>
 public class TicketsController : Controller
 {
     private readonly ITicketRepository _ticketRepo;
@@ -16,6 +19,9 @@ public class TicketsController : Controller
     private readonly RichTextSanitizer _sanitizer;
     private readonly IConfiguration _config;
 
+    /// <summary>
+    /// Constructor for the ticket, project, contributor, sanitizer, and config dependencies.
+    /// </summary>
     public TicketsController(ITicketRepository ticketRepo, IProjectRepository projectRepo, IContributorRepository contributorRepo, RichTextSanitizer sanitizer, IConfiguration config)
     {
         _ticketRepo = ticketRepo;
@@ -27,6 +33,12 @@ public class TicketsController : Controller
 
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
+    /// <summary>
+    /// Async for checking if a user can access a project.
+    /// </summary>
+    /// <param name="projectId">The project ID.</param>
+    /// <param name="userId">The user ID to check.</param>
+    /// <returns>True if the user can access the project.</returns>
     private async Task<bool> CanAccessProjectAsync(int projectId, string? userId)
     {
         if (userId == null)
@@ -51,6 +63,11 @@ public class TicketsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Creates a ticket and redirects to the project's Kanban page.
+    /// </summary>
+    /// <param name="ticket">The ticket form values.</param>
+    /// <returns>Redirects to the Kanban page or returns an error.</returns>
     public async Task<IActionResult> Create(Ticket ticket)
     {
         if (!await CanAccessProjectAsync(ticket.ProjectId, CurrentUserId))
@@ -81,6 +98,11 @@ public class TicketsController : Controller
     }
 
     [HttpGet]
+    /// <summary>
+    /// Shows the details for one ticket.
+    /// </summary>
+    /// <param name="id">The ticket ID.</param>
+    /// <returns>The ticket details view or an error result.</returns>
     public async Task<IActionResult> Details(int id)
     {
         var ticket = await _ticketRepo.ReadAsync(id);
@@ -106,6 +128,11 @@ public class TicketsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Deletes a ticket.
+    /// </summary>
+    /// <param name="id">The ticket ID.</param>
+    /// <returns>Redirects to the project's Kanban page or returns an error.</returns>
     public async Task<IActionResult> Delete(int id)
     {
         var ticket = await _ticketRepo.ReadAsync(id);

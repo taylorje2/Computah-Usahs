@@ -1,3 +1,6 @@
+/**
+ * @summary Sets up Quill text editors and keeps the hidden text fields updated.
+ */
 document.querySelectorAll('.text-editor').forEach(editor => {
     const quill = new Quill(editor, {
         theme: 'snow',

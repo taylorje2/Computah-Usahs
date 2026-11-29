@@ -7,12 +7,18 @@ using System.Security.Claims;
 namespace ComputahUsahs.Controllers;
 
 [Authorize]
+/// <summary>
+/// Controller for joining projects with invitation codes.
+/// </summary>
 public class InvitationsController : Controller
 {
     private readonly IInvitationRepository _invitationRepo;
     private readonly IContributorRepository _contributorRepo;
     private readonly IProjectRepository _projectRepo;
 
+    /// <summary>
+    /// Constructor for the invitation repository and contributor/project repos.
+    /// </summary>
     public InvitationsController(IInvitationRepository invitationRepo,
         IContributorRepository contributorRepo,
         IProjectRepository projectRepo)
@@ -26,6 +32,10 @@ public class InvitationsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Joins the current user to a project using an invitation code.
+    /// </summary>
+    /// <param name="code">The invitation code supplied by the user.</param>
     public async Task<IActionResult> Join(string code)
     {
         if (CurrentUserId == null)

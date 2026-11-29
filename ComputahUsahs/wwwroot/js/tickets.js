@@ -1,3 +1,6 @@
+/**
+ * @summary Saves edited tickets and reloads the page when it succeeds.
+ */
 import TicketRepository from './TicketRepository.js';
 
 const container = document.querySelector("[data-api-base]");
