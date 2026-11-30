@@ -11,9 +11,11 @@ namespace ComputahUsahs.Controllers;
 /// </summary>
 public class KanbanController : Controller
 {
-    // Provides ticket persistence operations.
+    // Provides ticket operations
     private readonly ITicketRepository _ticketRepo;
+    // Provides project operations
     private readonly IProjectRepository _projectRepo;
+    // Provides contributor operations
     private readonly IContributorRepository _contributorRepo;
 
     public KanbanController(ITicketRepository ticketRepo, IProjectRepository projectRepo, IContributorRepository contributorRepo)
