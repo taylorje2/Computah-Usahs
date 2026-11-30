@@ -80,7 +80,7 @@
                             <a class="project-title" asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id">@project.Title</a>
                         </td>
                         <td>@project.Owner.UserName</td>
-                        <td>@project.DateCreated.ToString("MM/dd/yyyy")</td>
+                        <td>@DateTime.SpecifyKind(project.DateCreated, DateTimeKind.Utc).ToLocalTime().ToString("MM/dd/yyyy")</td>
                         <td class="text-end">
                             <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id" class="btn btn-info">
                                 Open <i class="bi bi-kanban"></i>

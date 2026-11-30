@@ -35,7 +35,7 @@
     <div class="card-body">
         <p>
             <strong>Created:</strong>
-            @Model.DateCreated.ToString("MM/dd/yyyy")
+            @DateTime.SpecifyKind(Model.DateCreated, DateTimeKind.Utc).ToLocalTime().ToString("MM/dd/yyyy")
         </p>
 
         <hr />

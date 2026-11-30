@@ -48,7 +48,7 @@
                                 </span>
                             </td>
                             <td>@contributor.ContributorRole</td>
-                            <td>@contributor.DateAdded.ToString("MM/dd/yyyy")</td>
+                            <td>@DateTime.SpecifyKind(contributor.DateAdded, DateTimeKind.Utc).ToLocalTime().ToString("MM/dd/yyyy")</td>
                             <td class="text-end">
                                 @if (isOwner && contributor.ContributorRole != ContributorRole.Owner)
                                 {

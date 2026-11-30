@@ -82,6 +82,6 @@ public class InvitationsController : Controller
 
         await _contributorRepo.CreateAsync(contributor);
 
-        return RedirectToAction("Index", "Kanban", new { projectId = invitation.ProjectId });
+        return RedirectToAction("Details", "Projects", new { id = invitation.ProjectId });
     }
 }
