@@ -1,11 +1,19 @@
 /**
  * @summary Copies invitation codes and creates new invitation codes.
  */
+
+// DOM element containing the generated invitation code.
 const invitationCode = document.getElementById('invitationCode');
+// DOM button used to copy the generated code.
 const copyButton = document.getElementById('copyCode');
 
-// code gets generated and the user can copy it to clipboard using the copy button in the modal
+// Enable clipboard copying only when both required modal elements exist.
 if (copyButton && invitationCode) {
+    /**
+     * Copies the invitation code and reports success or a clipboard error.
+     * @param {MouseEvent} _event - The browser click event (unused).
+     * @returns {void}
+     */
     copyButton.addEventListener('click', function () {
         navigator.clipboard.writeText(invitationCode.value)
             .then(() => {
@@ -22,6 +30,11 @@ const invitationResult = document.getElementById('invitationResult');
 const inviteError = document.getElementById('inviteError');
 
 if (inviteForm) {
+    /**
+     * Requests a project invitation code and displays it or the returned error.
+     * @param {SubmitEvent} e - Browser form submission event.
+     * @returns {Promise<void>}
+     */
     inviteForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 

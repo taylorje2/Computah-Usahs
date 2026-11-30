@@ -20,8 +20,11 @@ public class InvitationsController : Controller
     private readonly IProjectRepository _projectRepo;
 
     /// <summary>
-    /// Constructor for the invitation repo and contributor/project repos
+    /// Initializes invitation, contributor, and project dependencies.
     /// </summary>
+    /// <param name="invitationRepo">Repository used to read invitation codes.</param>
+    /// <param name="contributorRepo">Repository used to check membership and add contributors.</param>
+    /// <param name="projectRepo">Repository used to verify the invited project exists.</param>
     public InvitationsController(IInvitationRepository invitationRepo,
         IContributorRepository contributorRepo,
         IProjectRepository projectRepo)
@@ -36,6 +39,9 @@ public class InvitationsController : Controller
         _projectRepo = projectRepo;
     }
 
+    /// <summary>
+    /// Gets the authenticated user's identity claim, or null when unavailable.
+    /// </summary>
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
     [HttpPost]

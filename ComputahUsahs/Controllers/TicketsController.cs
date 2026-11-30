@@ -13,15 +13,25 @@ namespace ComputahUsahs.Controllers;
 /// </summary>
 public class TicketsController : Controller
 {
+    // Provides ticket persistence operations.
     private readonly ITicketRepository _ticketRepo;
+    // Provides project ownership and existence checks.
     private readonly IProjectRepository _projectRepo;
+    // Provides contributor membership checks.
     private readonly IContributorRepository _contributorRepo;
+    // Sanitizes rich-text ticket descriptions.
     private readonly RichTextSanitizer _sanitizer;
+    // Supplies application configuration such as the ticket API address.
     private readonly IConfiguration _config;
 
     /// <summary>
     /// Constructor for the ticket, project, contributor, sanitizer, and config dependencies.
     /// </summary>
+    /// <param name="ticketRepo">Repository used to persist ticket records.</param>
+    /// <param name="projectRepo">Repository used to verify project existence and ownership.</param>
+    /// <param name="contributorRepo">Repository used to verify project membership.</param>
+    /// <param name="sanitizer">Sanitizer used to clean rich-text ticket descriptions.</param>
+    /// <param name="config">Application configuration containing API connection values.</param>
     public TicketsController(ITicketRepository ticketRepo, IProjectRepository projectRepo, IContributorRepository contributorRepo, RichTextSanitizer sanitizer, IConfiguration config)
     {
         _ticketRepo = ticketRepo;

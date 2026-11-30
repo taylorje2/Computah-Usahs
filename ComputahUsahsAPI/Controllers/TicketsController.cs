@@ -9,13 +9,27 @@ namespace ComputahUsahsAPI.Controllers;
 [Authorize]
 [ApiController]
 [Route("api/tickets")]
+/// <summary>
+/// Provides API operations for listing, retrieving, creating, updating, and deleting tickets.
+/// </summary>
 public class TicketsController : ControllerBase
 {
+    // Provides ticket persistence operations.
     private readonly ITicketRepository _repository;
+    // Provides contributor membership checks.
     private readonly IContributorRepository _contributorRepo;
+    // Provides project ownership and existence checks.
     private readonly IProjectRepository _projectRepo;
+    // Sanitizes rich-text ticket descriptions.
     private readonly RichTextSanitizer _sanitizer;
 
+    /// <summary>
+    /// Initializes repositories and sanitization dependencies for this controller.
+    /// </summary>
+    /// <param name="repository">Repository used to persist ticket records.</param>
+    /// <param name="contributorRepo">Repository used to verify project membership.</param>
+    /// <param name="projectRepo">Repository used to verify project ownership and existence.</param>
+    /// <param name="sanitizer">Sanitizer used to clean ticket descriptions.</param>
     public TicketsController(ITicketRepository repository, IContributorRepository contributorRepo, IProjectRepository projectRepo, RichTextSanitizer sanitizer)
     {
         _repository = repository;
@@ -23,8 +37,18 @@ public class TicketsController : ControllerBase
         _projectRepo = projectRepo;
         _sanitizer = sanitizer;
     }
+
+    /// <summary>
+    /// Gets the authenticated user's identity claim, or null when no claim is available.
+    /// </summary>
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
+    /// <summary>
+    /// Determines whether a user can access a project as its owner or a contributor.
+    /// </summary>
+    /// <param name="projectId">Identifier of the project to check.</param>
+    /// <param name="userId">Identity claim of the user to check, or null when unavailable.</param>
+    /// <returns>True if the user owns or belongs to the project; otherwise false.</returns>
     private async Task<bool> CanAccessProjectAsync(int projectId, string? userId)
     {
         if (userId == null)
@@ -48,6 +72,11 @@ public class TicketsController : ControllerBase
     }
 
     [HttpGet("project/{projectId:int}")]
+    /// <summary>
+    /// Gets every ticket associated with an accessible project.
+    /// </summary>
+    /// <param name="projectId">Identifier of the project whose tickets should be returned.</param>
+    /// <returns>An OK response with the tickets, or a forbidden response for unauthorized users.</returns>
     public async Task<ActionResult<ICollection<Ticket>>> GetAll(int projectId)
     {
         if (!await CanAccessProjectAsync(projectId, CurrentUserId))
@@ -57,6 +86,11 @@ public class TicketsController : ControllerBase
     }
 
     [HttpGet("{id:int}", Name = "GetTicketById")]
+    /// <summary>
+    /// Gets one ticket when the current user may access its project.
+    /// </summary>
+    /// <param name="id">Identifier of the ticket to retrieve.</param>
+    /// <returns>The ticket, not-found when absent, or forbidden when access is denied.</returns>
     public async Task<ActionResult<Ticket>> GetOne(int id)
     {
         var ticket = await _repository.ReadAsync(id);
@@ -72,6 +106,11 @@ public class TicketsController : ControllerBase
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Creates a new ticket after validating project and assignee access.
+    /// </summary>
+    /// <param name="newTicket">Ticket values supplied in the JSON request body.</param>
+    /// <returns>The created ticket, forbidden for unauthorized projects, or bad request for invalid assignees.</returns>
     public async Task<ActionResult<Ticket>> Create([FromBody] Ticket newTicket)
     {
         if (!await CanAccessProjectAsync(newTicket.ProjectId, CurrentUserId))
@@ -98,6 +137,12 @@ public class TicketsController : ControllerBase
 
     [HttpPut("{id:int}")]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Updates an existing ticket after validating access and the assigned user.
+    /// </summary>
+    /// <param name="id">Identifier of the ticket to update.</param>
+    /// <param name="updatedTicket">Replacement ticket values supplied in the JSON request body.</param>
+    /// <returns>No content on success, not-found for a missing ticket, forbidden for denied access, or bad request for an invalid assignee.</returns>
     public async Task<IActionResult> Update(int id, [FromBody] Ticket updatedTicket)
     {
         updatedTicket.Description = _sanitizer.Sanitize(updatedTicket.Description);
@@ -125,6 +170,11 @@ public class TicketsController : ControllerBase
 
     [HttpDelete("{id:int}")]
     [ValidateAntiForgeryToken]
+    /// <summary>
+    /// Deletes an existing ticket when the current user may access its project.
+    /// </summary>
+    /// <param name="id">Identifier of the ticket to delete.</param>
+    /// <returns>No content on success, not-found for a missing ticket, or forbidden for denied access.</returns>
     public async Task<IActionResult> Delete(int id)
     {
         var ticket = await _repository.ReadAsync(id);

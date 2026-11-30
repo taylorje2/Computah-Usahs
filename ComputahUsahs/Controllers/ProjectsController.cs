@@ -10,12 +10,24 @@ using Microsoft.EntityFrameworkCore.Metadata.Internal;
 namespace ComputahUsahs.Controllers
 {
     [Authorize]
+    /// <summary>
+    /// Handles project dashboard, details, creation, editing, and deletion operations.
+    /// </summary>
     public class ProjectsController : Controller
     {
+        // Provides project persistence operations.
         private readonly IProjectRepository _projectRepo;
+        // Provides contributor membership operations.
         private readonly IContributorRepository _contributorRepo;
+        // Sanitizes rich-text project descriptions.
         private readonly RichTextSanitizer _sanitizer;
 
+        /// <summary>
+        /// Initializes project, contributor, and sanitization dependencies.
+        /// </summary>
+        /// <param name="projectRepo">Repository used to persist projects.</param>
+        /// <param name="contributorRepo">Repository used to check membership and add owners.</param>
+        /// <param name="sanitizer">Sanitizer used to clean project descriptions.</param>
         public ProjectsController(IProjectRepository projectRepo, IContributorRepository contributorRepo, RichTextSanitizer sanitizer)
         {
             _projectRepo = projectRepo;
@@ -23,8 +35,16 @@ namespace ComputahUsahs.Controllers
             _sanitizer = sanitizer;
         }
 
+        /// <summary>
+        /// Gets the authenticated user's identity claim, or null when unavailable.
+        /// </summary>
         private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
+        /// <summary>
+        /// Determines whether the current user owns or belongs to the supplied project.
+        /// </summary>
+        /// <param name="project">Project record to authorize.</param>
+        /// <returns>True when the user owns or is a contributor to the project; otherwise false.</returns>
         private async Task<bool> CanAccessProjectAsync(Project project)
         {
             if (CurrentUserId == null)
@@ -41,7 +61,11 @@ namespace ComputahUsahs.Controllers
             return await _contributorRepo.StatusAsync(CurrentUserId, project.Id);
         }
 
-        // While we check if the user is owner in our acccess gate, this checks to see if the user is allowed to manage project.
+        /// <summary>
+        /// Determines whether the current user is allowed to manage the supplied project.
+        /// </summary>
+        /// <param name="project">Project record to check against the current user.</param>
+        /// <returns>True only when the current user owns the project.</returns>
         private bool IsProjectOwner(Project project)
         {
             if (CurrentUserId == null || project.OwnerId != CurrentUserId)
@@ -51,6 +75,10 @@ namespace ComputahUsahs.Controllers
             return true;
         }
 
+        /// <summary>
+        /// Sets shared project values consumed by project-related Razor views.
+        /// </summary>
+        /// <param name="project">Project whose identifiers and ownership state are added to view data.</param>
         private void SetProjectViewData(Project project)
         {
             ViewData["ProjectId"] = project.Id;
@@ -59,7 +87,10 @@ namespace ComputahUsahs.Controllers
         }
 
 
-        // The following are the functions that make up our dashboard.
+        /// <summary>
+        /// Displays the dashboard, grouped into owned and joined projects.
+        /// </summary>
+        /// <returns>A view containing the user's projects or a forbidden response.</returns>
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -78,6 +109,11 @@ namespace ComputahUsahs.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Shows details for one project when the current user may access it.
+        /// </summary>
+        /// <param name="id">Identifier of the project to display.</param>
+        /// <returns>The project details view, not-found, or forbidden.</returns>
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
@@ -94,7 +130,10 @@ namespace ComputahUsahs.Controllers
             return View(project);
         }
 
-        // Doesnt take a project object, shows a form to create a project instead.
+        /// <summary>
+        /// Shows an empty project form for creating a project.
+        /// </summary>
+        /// <returns>The create-project view with a new project model.</returns>
         [HttpGet]
         public IActionResult Create()
         {
@@ -103,6 +142,11 @@ namespace ComputahUsahs.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        /// <summary>
+        /// Creates a project, assigns the current user as owner, and registers that user as a contributor.
+        /// </summary>
+        /// <param name="project">Bound project title and description values submitted by the form.</param>
+        /// <returns>The project details view when validation fails, or redirects to the new project.</returns>
         public async Task<IActionResult> Create([Bind("Title, Description")] Project project)
         {
             if (CurrentUserId == null)
@@ -122,6 +166,7 @@ namespace ComputahUsahs.Controllers
             project.OwnerId = CurrentUserId;
             project.DateCreated = DateTime.UtcNow;
 
+            // Remove unsafe markup before storing the project description.
             project.Description = _sanitizer.Sanitize(project.Description);
 
             await _projectRepo.CreateAsync(project);
@@ -139,6 +184,11 @@ namespace ComputahUsahs.Controllers
             return RedirectToAction(nameof(Details), new { id = project.Id });
         }
 
+        /// <summary>
+        /// Shows the edit form for a project owned by the current user.
+        /// </summary>
+        /// <param name="id">Identifier of the project to edit.</param>
+        /// <returns>The edit view, not-found, or forbidden.</returns>
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -158,6 +208,12 @@ namespace ComputahUsahs.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        /// <summary>
+        /// Updates a project owned by the current user.
+        /// </summary>
+        /// <param name="id">Identifier of the existing project.</param>
+        /// <param name="project">Bound replacement title and description values.</param>
+        /// <returns>The edit view for invalid input, or redirects to project details after success.</returns>
         public async Task<IActionResult> Edit(int id, [Bind("Title, Description")] Project project)
         {
             var existing = await _projectRepo.ReadAsync(id);
@@ -191,6 +247,11 @@ namespace ComputahUsahs.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        /// <summary>
+        /// Deletes a project owned by the current user.
+        /// </summary>
+        /// <param name="id">Identifier of the project to delete.</param>
+        /// <returns>Redirects to the dashboard, or returns not-found/forbidden.</returns>
         public async Task<IActionResult> Delete(int id)
         {
             var project = await _projectRepo.ReadAsync(id);
