@@ -21,7 +21,6 @@ public class Project
     /// <summary>
     /// The Project's description/overview; provided by the owner
     /// </summary>
-    [StringLength(1000)]
     public string? Description { get; set; } = string.Empty;
 
     /// <summary>

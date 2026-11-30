@@ -1,27 +1,64 @@
 @model Project
+@inject ComputahUsahs.Services.RichTextSanitizer Sanitizer
 
+@* Project Overview page *@
 @{
     ViewData["Title"] = Model.Title;
     var isOwner = (bool)ViewData["IsOwner"]!;
 }
-
-<div class="container">
-    <div class="row">
-        <h1 class="display-5 text-center">@Model.Title</h1>
-    </div>
-
-    <div class="row">
-        <div class="col">
-            <p><strong>Created: </strong>@Model.DateCreated.ToString("MM/dd/yyyy")</p>
-            <p><strong>Description:</strong></p>
-            <p>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description." : Model.Description)</p>
+<div class="row justify-content-center mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow text-center overview-card">
+            <div class="card-body">
+                <i class="bi bi-people-fill overview-icon"></i>
+                <h2 class="overview-count">@Model.Contributors.Count</h2>
+                <h5>Contributors</h5>
+            </div>
         </div>
     </div>
 
-    @* Owner-only actions. The controller enforces this too *@
+    <div class="col-md-4 mb-3">
+        <div class="card shadow text-center overview-card">
+            <div class="card-body">
+                <i class="bi bi-kanban-fill overview-icon"></i>
+                <h2 class="overview-count">@Model.Tickets.Count</h2>
+                <h5>Tickets</h5>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card shadow mb-4 overview-card">
+    <div class="card-header">
+        <h4 class="mb-0">Project Overview</h4>
+    </div>
+
+    <div class="card-body">
+        <p>
+            <strong>Created:</strong>
+            @Model.DateCreated.ToString("MM/dd/yyyy")
+        </p>
+
+        <hr />
+
+        @if (string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p>No description.</p>
+        }
+        else
+        {
+            <div class="ql-snow">
+                <div class="ql-editor">
+                    @Html.Raw(Sanitizer.Sanitize(Model.Description))
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@* Owner-only actions. The controller enforces this too *@
     @if (isOwner)
     {
-        <div class="row">
+        <div class="row mb-3">
             <div class="col">
                 <a asp-controller="Projects" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
                     Edit <i class="bi bi-pencil-fill"></i>
@@ -29,10 +66,12 @@
                 <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteProjectModal">
                     Delete <i class="bi bi-trash3"></i>
                 </button>
+                <a asp-controller="Projects" asp-action="Index" class="btn btn-secondary">
+                    Back to Dashboard
+                </a>
             </div>
         </div>
     }
-</div>
 
 @if (isOwner)
 {

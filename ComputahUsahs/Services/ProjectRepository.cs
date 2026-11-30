@@ -20,7 +20,7 @@ public class ProjectRepository : IProjectRepository
     }
     public async Task<Project?> ReadAsync(int id)
     {
-        return await _db.Projects.FirstOrDefaultAsync(p => p.Id == id);
+        return await _db.Projects.Include(p => p.Tickets).Include(p => p.Contributors).FirstOrDefaultAsync(p => p.Id == id);
     }
     public async Task<ICollection<Project>> ReadAllForUserAsync(string userId)
     {
@@ -38,8 +38,12 @@ public class ProjectRepository : IProjectRepository
         {
             return false;
         }
+
         projectToEdit.Title = updatedProject.Title;
         projectToEdit.Description = updatedProject.Description;
+
+        await _db.SaveChangesAsync();
+
         return true;
     }
     public async Task<bool> DeleteAsync(int id)

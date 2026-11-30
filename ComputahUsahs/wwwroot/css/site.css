@@ -60,7 +60,7 @@ body {
 .navbar .nav-link:hover,
 .navbar .navbar-brand:hover,
 .navbar .btn-link:hover {
-    color: #66deee !important;
+    color: #c43252 !important;
 }
 
 /* Account Navigation */
@@ -92,4 +92,174 @@ body {
     border: none;
     background: transparent;
     cursor: pointer;
+}
+
+/* Dashboard project title links */
+a.project-title {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+a.project-title:hover {
+    color: white;
+    text-decoration: none;
+}
+
+/* Global dashboard navigation tab */
+.navbar .dashboard-tab {
+    background-color: #872338;
+    color: white !important;
+    border-radius: 10px 10px 10px 10px;
+    padding: 10px 25px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.navbar .dashboard-tab:hover {
+    background-color: #c43252;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  line-height: 60px;
+  margin-top: auto;
+}
+
+/* Project navigation */
+.project-nav {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+    border-bottom: 2px solid #7947b5;
+    margin-bottom: 25px;
+}
+
+.project-tab {
+    background-color: #492773;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 25px;
+    border-radius: 10px 10px 0 0;
+    transition: 0.2s;
+}
+
+.project-tab:hover {
+    background-color: #9965d0;
+    color: white;
+    text-decoration: none;
+}
+
+.project-tab.active {
+    background-color: #7947b5;
+    padding-top: 18px;
+}
+
+/* Project overview statistics */
+.overview-icon {
+    font-size: 2rem;
+    color: #c5a3ed;
+}
+
+.overview-count {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #c5a3ed;
+}
+
+/* Project tables */
+.project-table {
+    background-color: #36363f;
+}
+
+.project-table .table {
+    --bs-table-bg: #36363f;
+    --bs-table-color: white;
+    --bs-table-border-color: #51515c;
+    margin-bottom: 0;
+}
+
+.project-table thead th {
+    background-color: #41414c;
+}
+
+/* Project description editor */
+.project-description-editor .ql-toolbar {
+    background-color: #31313a;
+    border-color: #000000;
+}
+
+.project-description-editor .ql-container {
+    background-color: #36363f;
+    border-color: #000000;
+}
+
+/* Project overview cards */
+.overview-card {
+    background-color: #36363f;
+    border-color: #51515c;
+}
+
+.overview-card .card-header {
+    background-color: #41414c;
+}
+
+/* Ticket details styling */
+.ticket-info-box {
+    padding: 15px;
+    border-radius: 8px;
+    height: 75%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.ticket-info-box p {
+    margin: 0;
+}
+
+.assigned-box {
+    background-color: #A40195;
+}
+
+.priority-box {
+    background-color: #3F013F;
+}
+
+.due-box {
+    background-color: #1A2DA9;
+}
+
+.status-box {
+    background-color: #018BBC;
+}
+
+.ticket-desc-details {
+    background-color: #36363f;
+    border: 1px solid #51515c;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 200px;
+}
+
+/* Resource links */
+a.resource-title {
+    color: #33adff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a.resource-title:hover {
+    color: #93e0fc;
+    text-decoration: underline;
+}
+
+.owner-name {
+    color: rgb(255, 255, 152);
+    font-weight: bold;
 }

@@ -2,6 +2,7 @@
 @model ICollection<Ticket>
 @using ComputahUsahs.Models.Enums
 
+@* Project Kanban/Ticket Tracker Page *@
 @{
     ViewData["Title"] = "Kanban";
 
@@ -16,71 +17,87 @@
 
 <div class="container-fluid" data-api-base="@ViewData["ApiBase"]" data-project-id="@ViewData["ProjectId"]">
     <div class="row">
-        <h1 class="display-3 text-center"><strong>@ViewData["ProjectTitle"] - Ticket Tracker</strong></h1>
+        <h1 class="display-5 text-center">Ticket Tracker</h1>
     </div>
     <div class="row">
         @* Summary: Button that opens the create-ticket modal. *@
-        <div class="col text-end">
+        <div class="col text-end me-4 mb-3">
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTicketModal">
                 New Ticket <i class="bi bi-plus"></i>
             </button>
         </div>
     </div>
-    <div class="row">
+    <div class="row g-3">
         <div id="pageError" class="text-danger" role="alert"></div>
         @* Summary: Shows tickets in the Backlog column. *@
-        <div class="col-3">
-            <h4 class="display-5 text-center">
-                Backlog (<span id="backlogCount">@backlog.Count()</span>)
-            </h4>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card kanban-column backlog h-100">
+                <div class="card-header">
+                    <h4 class="text-center mb-0">
+                        Backlog (<span id="backlogCount">@backlog.Count()</span>)
+                    </h4>
+                </div>
 
-            <div id="backlogTickets">
-                @foreach (var ticket in backlog)
-                {
-                    <partial name="_TicketCard" model="ticket" />
-                }
+                <div class="card-body" id="backlogTickets">
+                    @foreach (var ticket in backlog)
+                    {
+                        <partial name="_TicketCard" model="ticket" />
+                    }
+                </div>
             </div>
         </div>
 
         @* Summary: Shows tickets in the Active column. *@
-        <div class="col-3">
-            <h4 class="display-5 text-center">
-                Active (<span id="activeCount">@active.Count()</span>)
-            </h4>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card kanban-column active h-100">
+                <div class="card-header">
+                    <h4 class="text-center mb-0">
+                        Active (<span id="activeCount">@active.Count()</span>)
+                    </h4>
+                </div>
 
-            <div id="activeTickets">
-                @foreach (var ticket in active)
-                {
-                    <partial name="_TicketCard" model="ticket" />
-                }
+                <div class="card-body" id="activeTickets">
+                    @foreach (var ticket in active)
+                    {
+                        <partial name="_TicketCard" model="ticket" />
+                    }
+                </div>
             </div>
         </div>
 
         @* Summary: Shows tickets in the Resolved column. *@
-        <div class="col-3">
-            <h4 class="display-5 text-center">
-                Resolved (<span id="resolvedCount">@resolved.Count()</span>)
-            </h4>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card kanban-column resolved h-100">
+                <div class="card-header">
+                    <h4 class="text-center mb-0">
+                        Resolved (<span id="resolvedCount">@resolved.Count()</span>)
+                    </h4>
+                </div>
 
-            <div id="resolvedTickets">
-                @foreach (var ticket in resolved)
-                {
-                    <partial name="_TicketCard" model="ticket" />
-                }
+                <div class="card-body" id="resolvedTickets">
+                    @foreach (var ticket in resolved)
+                    {
+                        <partial name="_TicketCard" model="ticket" />
+                    }
+                </div>
             </div>
         </div>
 
         @* Summary: Shows tickets in the Closed column. *@
-        <div class="col-3">
-            <h4 class="display-5 text-center">
-                Closed (<span id="closedCount">@closed.Count()</span>)
-            </h4>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card kanban-column closed h-100">
+                <div class="card-header">
+                    <h4 class="text-center mb-0">
+                        Closed (<span id="closedCount">@closed.Count()</span>)
+                    </h4>
+                </div>
 
-            <div id="closedTickets">
-                @foreach (var ticket in closed)
-                {
-                    <partial name="_TicketCard" model="ticket" />
-                }
+                <div class="card-body" id="closedTickets">
+                    @foreach (var ticket in closed)
+                    {
+                        <partial name="_TicketCard" model="ticket" />
+                    }
+                </div>
             </div>
         </div>
     </div>

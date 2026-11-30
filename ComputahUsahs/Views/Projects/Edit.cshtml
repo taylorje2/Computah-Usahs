@@ -1,0 +1,46 @@
+@model Project
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="container">
+    <div class="row">
+        <h1 class="display-5 text-center">@ViewData["Title"]</h1>
+    </div>
+
+    <div class="row ms-3">
+        <div class="col-md-10">
+            <form asp-controller="Projects" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="mb-3 fs-5">
+                    <label asp-for="Title" class="form-label">Table:</label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3 project-description-editor">
+                    <label asp-for="Description" class="form-label">Description:</label>
+
+                    <div class="text-editor"></div>
+                    <input type="hidden" asp-for="Description" class="text-content" />
+
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save <i class="bi bi-floppy"></i></button>
+                <a asp-controller="Projects" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="~/js/text-editor.js" asp-append-version="true"></script>
+}

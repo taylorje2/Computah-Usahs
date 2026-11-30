@@ -1,0 +1,47 @@
+/* Kanban status columns */
+.kanban-column {
+    background-color: #36363f;
+    border: 1px solid #51515c;
+    min-height: 450px;
+}
+
+/* Column header and divider */
+.kanban-column .card-header {
+    background-color: #41414c;
+    border-bottom: 1px solid #666670;
+    padding: 15px 10px;
+}
+
+/* Individual ticket cards */
+.ticket-item {
+    background-color: #24242b;
+    border: 1px solid #51515c;
+    border-left-width: 4px;
+    transition: 0.2s;
+}
+
+.ticket-item p {
+    margin-bottom: 8px;
+}
+
+.ticket-item:hover {
+    background-color: #303039;
+    transform: translateY(-2px);
+}
+
+/* Ticket status colors */
+.backlog .ticket-item {
+    border-left-color: #f29b9b;
+}
+
+.active .ticket-item {
+    border-left-color: #92c5f9;
+}
+
+.resolved .ticket-item {
+    border-left-color: #f4dc8b;
+}
+
+.closed .ticket-item {
+    border-left-color: #99d9ad;
+}

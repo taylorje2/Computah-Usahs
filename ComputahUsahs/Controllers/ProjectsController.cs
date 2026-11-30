@@ -14,11 +14,13 @@ namespace ComputahUsahs.Controllers
     {
         private readonly IProjectRepository _projectRepo;
         private readonly IContributorRepository _contributorRepo;
+        private readonly RichTextSanitizer _sanitizer;
 
-        public ProjectsController(IProjectRepository projectRepo, IContributorRepository contributorRepo)
+        public ProjectsController(IProjectRepository projectRepo, IContributorRepository contributorRepo, RichTextSanitizer sanitizer)
         {
             _projectRepo = projectRepo;
             _contributorRepo = contributorRepo;
+            _sanitizer = sanitizer;
         }
 
         private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -120,6 +122,8 @@ namespace ComputahUsahs.Controllers
             project.OwnerId = CurrentUserId;
             project.DateCreated = DateTime.UtcNow;
 
+            project.Description = _sanitizer.Sanitize(project.Description);
+
             await _projectRepo.CreateAsync(project);
 
             // Contributor Page, Ticket assignment dropdowns read from contributor tables.
@@ -178,6 +182,8 @@ namespace ComputahUsahs.Controllers
                 return View(project);
             }
 
+            project.Description = _sanitizer.Sanitize(project.Description);
+
             await _projectRepo.UpdateAsync(id, project);
 
             return RedirectToAction(nameof(Details), new {id} );
@@ -194,7 +200,7 @@ namespace ComputahUsahs.Controllers
                 return NotFound();
             }
 
-            if (IsProjectOwner(project))
+            if (!IsProjectOwner(project))
             {
                 return Forbid();
             }

@@ -2,8 +2,9 @@
 @model ICollection<Contributor>
 @using ComputahUsahs.Models.Enums
 
+@* Project Contributors Page *@
 @{
-    ViewData["Title"] = "Project Contributors";
+    ViewData["Title"] = "Contributors";
     var isOwner = (bool)ViewData["IsOwner"]!;
 }
 
@@ -14,18 +15,16 @@
         </h1>
     </div>
     <div class="row">
-        <div class="col text-end">
+        <div class="col text-end me-4">
             @if (isOwner)
             {
-                <button type="button" class="btn btn-primary"
-                        data-bs-toggle="modal"
-                        data-bs-target="#inviteContributorModal">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#inviteContributorModal">
                     Invite Contributor <i class="bi bi-person-fill-add"></i>
                 </button>
             }
         </div>
     </div>
-    <div class="table-responsive shadow p-3 mt-3 mb-5 bg-body rounded ms-4 me-4">
+    <div class="table-responsive shadow p-3 mt-3 mb-5 project-table rounded ms-4 me-4">
         <table class="table align-middle">
             <thead>
                 <tr>
@@ -39,7 +38,15 @@
                     @foreach (var contributor in Model)
                     {
                         <tr>
-                            <td>@contributor.User.UserName</td>
+                            <td>
+                                <span class="@(contributor.ContributorRole == ContributorRole.Owner ? "owner-name" : "")">
+                                    @contributor.User.UserName 
+                                    @if (contributor.ContributorRole == ContributorRole.Owner)
+                                    {
+                                        <i class="bi bi-star-fill ms-1"></i>
+                                    }
+                                </span>
+                            </td>
                             <td>@contributor.ContributorRole</td>
                             <td>@contributor.DateAdded.ToString("MM/dd/yyyy")</td>
                             <td class="text-end">

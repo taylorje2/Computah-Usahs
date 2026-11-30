@@ -2,16 +2,17 @@
 @model ICollection<Resource>
 @using ComputahUsahs.Models.Enums
 
+@* Project Resources Page *@
 @{
     ViewData["Title"] = "Project Resources";
 }
 
 <div class="container">
-    <h1 class="display-5 text-center">Project Resources</h1>
+    <h1 class="display-5 text-center">Resources</h1>
     @* Add resource *@
     <div class="row">
         @* Button to add a new resource. Create modal logic found in _CreateResourceModal.cshtml *@
-        <div class="col text-end">
+        <div class="col text-end me-4">
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createResourceModal">
                 Add Resource <i class="bi bi-plus"></i>
             </button>
@@ -19,7 +20,7 @@
     </div> @* End create resource *@
 
     @* Resource Table *@
-    <div class="table-responsive shadow p-3 mt-3 mb-5 bg-body rounded ms-4 me-4">
+    <div class="table-responsive shadow p-3 mt-3 mb-5 project-table rounded ms-4 me-4">
         <table class="table align-middle">
             <thead>
                 <tr>
@@ -37,13 +38,13 @@
                         <td>
                             @if (resource.Type == ResourceType.Link)
                             {
-                                <a href="@resource.URL" target="_blank" rel="noopener noreferrer">
+                                <a class="resource-title" href="@resource.URL" target="_blank" rel="noopener noreferrer">
                                     @resource.Title
                                 </a>
                             }
                             else if (resource.Type == ResourceType.File)
                             {
-                                <a asp-controller="Resources" asp-action="Download" asp-route-id="@resource.Id">
+                                <a class="resource-title" asp-controller="Resources" asp-action="Download" asp-route-id="@resource.Id">
                                     @resource.Title
                                 </a>
                             }
@@ -61,6 +62,12 @@
                                 <i class="bi bi-trash3"></i>
                             </button>
                         </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No resources have been added to this project yet. Click 'Add Resource' to add one.</td>
                     </tr>
                 }
             </tbody>

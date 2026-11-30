@@ -6,23 +6,13 @@
 <ul class="navbar-nav account-nav">
 @if (SignInManager.IsSignedIn(User))
 {
-    <li class="nav-item">
-            <a class="nav-link account-icon"
-               asp-controller="User"
-               asp-action="Index"
-               title="Profile"
-               aria-label="Profile">
-                <i class="bi bi-person"></i>
-            </a>
-        </li>
-
         <li class="nav-item">
             <a class="nav-link account-icon"
                asp-area="Identity"
                asp-page="/Account/Manage/ChangePassword"
                title="Settings"
                aria-label="Settings">
-                <i class="bi bi-gear"></i>
+                <i class="bi bi-person"></i>
             </a>
         </li>
 
