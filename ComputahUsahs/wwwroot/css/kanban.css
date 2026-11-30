@@ -31,7 +31,7 @@
 
 /* Ticket status colors */
 .backlog .ticket-item {
-    border-left-color: #f29b9b;
+    border-left-color: #f37979;
 }
 
 .active .ticket-item {
