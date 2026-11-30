@@ -5,7 +5,7 @@
 <a asp-controller="Tickets" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none text-reset ticket-card d-block">
     <div class="card ticket-item mb-3">
         <div class="card-body">
-            <h5 class="card-title text-center fs-5">@Model.Title</h5>
+            <h3 class="card-title text-center fs-5">@Model.Title</h3>
             <div class="card-text fs-6">
                 <p><strong>Priority:</strong> @Model.Priority</p>
                 <p><strong>Assigned to:</strong> @(Model.AssignedUser?.UserName ?? "Unassigned")</p>
