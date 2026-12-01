@@ -1,5 +1,5 @@
 # Project Proposal & Overview
-Our idea for the project is a project management app. The app will feature project organization in the form of internal dashboards that include tabs for project overview, Kanban boards, GitHub repo/relevant resource links, and contributor management. Additionally, users will be able to create their own accounts to save projects, invite other contributors, and manage general security.  
+Our idea for the project was a project management app. The app features project organization in the form of internal dashboards that include tabs for project overview, Kanban boards, project resource links, and contributor management. Additionally, users will be able to create their own accounts to save projects, invite other contributors, and manage general security.  
 
 ### Contributors/Branches:
 - Jayden Taylor : `jayden`
@@ -7,8 +7,8 @@ Our idea for the project is a project management app. The app will feature proje
 
 ## AI Disclosure
 ### Design
-- ChatGPT was used for explaining and providing examples for styling components that were added to the app's design. The examples provided taught us how to use Bootstrap classes as well as hand-made css classes to our advantages to achieve desired styling.
-- ChatGPT was also used for explaining bugs ran into while styling the app, such as bootstrap classes clashing with styling classes that were hand-written, and how to set persistent stlying across all pages from the _Layout.cshtml.
+- ChatGPT was used for explaining and providing examples for styling components that were added to the app's design. The examples provided by AI taught us how to use Bootstrap classes as well as hand-made css classes to our advantages to achieve desired styling.
+- ChatGPT was also used for explaining bugs we ran into while styling the app, such as bootstrap classes clashing with styling classes that were hand-written, and how to set persistent styling across all pages from the `_Layout.cshtml`.
 
 ### Code
 - ChatGPT and Claude were used for explaining and providing examples for unfamiliar or forgotten concepts related to REST APIs, AJAX, authentication, authorization, antiforgery tokens, using the Quill rich text editor, and HTML sanitization. It was also used to help debug any issues we ran into without directly providing the code solution. AI's assistance with these topics gave us additional knowledge on how to implement them into this project and future projects.
