@@ -69,12 +69,11 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
-// Route requests to the project dashboard by default.
+// Route requests to the home page by default.
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Projects}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 app.MapRazorPages()
    .WithStaticAssets();
 

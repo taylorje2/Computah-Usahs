@@ -29,7 +29,7 @@
             <thead>
                 <tr>
                     <th scope="col">Title</th>
-                    <th scope="col">Owner</th>
+                    <th scope="col">Owner Name</th>
                     <th scope="col">Date Created</th>
                     <th scope="col"></th>
                 </tr>
@@ -41,7 +41,7 @@
                         <td>
                             <a class="project-title" asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id">@project.Title</a>
                         </td>
-                        <td>@project.Owner.UserName</td>
+                        <td>@project.Owner.FullName</td>
                         <td>@DateTime.SpecifyKind(project.DateCreated, DateTimeKind.Utc).ToLocalTime().ToString("MM/dd/yyyy")</td>
                         <td class="text-end">
                             <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id" class="btn btn-info">
@@ -67,7 +67,7 @@
             <thead>
                 <tr>
                     <th scope="col">Title</th>
-                    <th scope="col">Owner</th>
+                    <th scope="col">Owner Name</th>
                     <th scope="col">Date Created</th>
                     <th scope="col"></th>
                 </tr>
@@ -79,7 +79,7 @@
                         <td>
                             <a class="project-title" asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id">@project.Title</a>
                         </td>
-                        <td>@project.Owner.UserName</td>
+                        <td>@project.Owner.FullName</td>
                         <td>@DateTime.SpecifyKind(project.DateCreated, DateTimeKind.Utc).ToLocalTime().ToString("MM/dd/yyyy")</td>
                         <td class="text-end">
                             <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id" class="btn btn-info">

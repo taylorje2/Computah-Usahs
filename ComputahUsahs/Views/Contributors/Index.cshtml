@@ -28,6 +28,7 @@
         <table class="table align-middle">
             <thead>
                 <tr>
+                    <th scope="col">Name</th>
                     <th scope="col">Username</th>
                     <th scope="col">Role</th>
                     <th scope="col">Date Added</th>
@@ -40,13 +41,14 @@
                         <tr>
                             <td>
                                 <span class="@(contributor.ContributorRole == ContributorRole.Owner ? "owner-name" : "")">
-                                    @contributor.User.UserName 
+                                    @contributor.User.FullName
                                     @if (contributor.ContributorRole == ContributorRole.Owner)
                                     {
                                         <i class="bi bi-star-fill ms-1"></i>
                                     }
                                 </span>
                             </td>
+                            <td>@contributor.User.UserName</td>
                             <td>@contributor.ContributorRole</td>
                             <td>@DateTime.SpecifyKind(contributor.DateAdded, DateTimeKind.Utc).ToLocalTime().ToString("MM/dd/yyyy")</td>
                             <td class="text-end">

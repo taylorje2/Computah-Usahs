@@ -18,7 +18,7 @@
 
                 @* Confirmation message/details *@
                 <div class="modal-body">
-                    <p class="fs-5">Are you sure you want to remove <strong>@Model.User.UserName</strong> from @ViewData["ProjectTitle"]?</p>
+                    <p class="fs-5">Are you sure you want to remove <strong>@Model.User.FullName (@Model.User.UserName)</strong> from @ViewData["ProjectTitle"]?</p>
                 </div>
 
                 @* Delete/Cancel buttons *@
