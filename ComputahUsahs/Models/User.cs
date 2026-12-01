@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 
 namespace ComputahUsahs.Models;
 
@@ -19,4 +21,10 @@ public class User : IdentityUser
     /// </summary>
     [Required, StringLength(50)]
     public string LastName { get; set; } = string.Empty;
+
+    [NotMapped]
+    public string FullName =>
+    string.IsNullOrWhiteSpace(FirstName) && string.IsNullOrWhiteSpace(LastName)
+        ? UserName ?? string.Empty
+        : $"{FirstName} {LastName}".Trim();
 }
