@@ -13,7 +13,7 @@
 
     @* Ticket Title *@
     <div class="row">
-        <p class="fs-3"><strong>Title: </strong>@Model.Title</p>    
+        <p class="fs-3"><strong>Title: </strong><span id="ticketTitle">@Model.Title</span></p>
     </div>
     @* Additional Details (assigned, priority, due date) *@
     <div class="row g-3 mb-4 fs-5">
@@ -21,14 +21,14 @@
             <div class="ticket-info-box assigned-box">
                 <p>
                     <strong>Assigned to:</strong>
-                    @(Model.AssignedUser?.UserName ?? "Unassigned")
+                    <span id="ticketAssigned">@(Model.AssignedUser?.UserName ?? "Unassigned")</span>
                 </p>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-lg-3">
             <div class="ticket-info-box priority-box">
-                <p><strong>Priority:</strong> @Model.Priority</p>
+                <p><strong>Priority:</strong> <span id="ticketPriority">@Model.Priority</span></p>
             </div>
         </div>
 
@@ -36,14 +36,14 @@
             <div class="ticket-info-box due-box">
                 <p>
                     <strong>Due Date:</strong>
-                    @(Model.DueDate?.ToString("MM/dd/yyyy") ?? "None")
+                    <span id="ticketDueDate">@(Model.DueDate?.ToString("MM/dd/yyyy") ?? "None")</span>
                 </p>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-lg-3">
             <div class="ticket-info-box status-box">
-                <p><strong>Status:</strong> @Model.Status</p>
+                <p><strong>Status:</strong> <span id="ticketStatus">@Model.Status</span></p>
             </div>
         </div>
     </div>
@@ -54,7 +54,7 @@
         <div class="card overview-card mb-3">
             <div class="card-body">
                 <div class="ql-snow">
-                    <div class="ql-editor">@Html.Raw(Sanitizer.Sanitize(Model.Description))</div>
+                    <div class="ql-editor" id="ticketDescription">@Html.Raw(Sanitizer.Sanitize(Model.Description))</div>
                 </div>
             </div>
         </div>
