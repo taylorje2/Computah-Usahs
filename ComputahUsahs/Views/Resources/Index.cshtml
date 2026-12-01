@@ -9,15 +9,23 @@
 
 <div class="container">
     <h1 class="display-5 text-center">Resources</h1>
+
+    @if (TempData["Error"] is string errorMessage)
+    {
+        <div class="alert alert-danger alert-dismissible fade show ms-4 me-4 mt-3" role="alert">
+            @errorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
     @* Add resource *@
     <div class="row">
-        @* Button to add a new resource. Create modal logic found in _CreateResourceModal.cshtml *@
         <div class="col text-end me-4">
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createResourceModal">
                 Add Resource <i class="bi bi-plus"></i>
             </button>
         </div>
-    </div> @* End create resource *@
+    </div>
 
     @* Resource Table *@
     <div class="table-responsive shadow p-3 mt-3 mb-5 project-table rounded ms-4 me-4">
@@ -34,7 +42,6 @@
                 @foreach (var resource in Model)
                 {
                     <tr>
-                        @* Create link from resource title *@
                         <td>
                             @if (resource.Type == ResourceType.Link)
                             {
@@ -51,19 +58,18 @@
                             }
                         </td>
                         <td>@resource.Description</td>
-                        <td>@DateTime.SpecifyKind(resource.DateAdded, DateTimeKind.Utc).ToLocalTime().ToString("MM/dd/yyyy")
-                        </td>
+                        <td>@DateTime.SpecifyKind(resource.DateAdded, DateTimeKind.Utc).ToLocalTime().ToString("MM/dd/yyyy")</td>
                         <td class="text-end">
-                            @* Edit button *@
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
-                                    data-bs-target="#editResourceModal-@resource.Id">
-                                <i class="bi bi-pencil-fill"></i>
+                                    data-bs-target="#editResourceModal-@resource.Id"
+                                    aria-label="Edit @resource.Title" title="Edit">
+                                <i class="bi bi-pencil-fill" aria-hidden="true"></i>
                             </button>
 
-                            @* Delete button *@
                             <button type="button" class="btn btn-danger" data-bs-toggle="modal"
-                                    data-bs-target="#deleteResourceModal-@resource.Id">
-                                <i class="bi bi-trash3"></i>
+                                    data-bs-target="#deleteResourceModal-@resource.Id"
+                                    aria-label="Delete @resource.Title" title="Delete">
+                                <i class="bi bi-trash3" aria-hidden="true"></i>
                             </button>
                         </td>
                     </tr>
@@ -71,31 +77,26 @@
                 @if (!Model.Any())
                 {
                     <tr>
-                        <td colspan="4" class="text-center text-muted">No resources have been added to this project yet.
-                            Click 'Add Resource' to add one.</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div> @* End table div *@
-    </div> @* End main container*@
+                        <td colspan="4" class="text-center text-muted">
+                            No resources have been added to this project yet. Click 'Add Resource' to add one.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
 
-    @* Create Resource Modal *@
-    <partial name="_CreateResourceModal" model='new Resource { ProjectId = (int)ViewData["ProjectId"]! }' />
+@* Create Resource Modal *@
+<partial name="_CreateResourceModal" model='new Resource { ProjectId = (int)ViewData["ProjectId"]! }' />
 
-    @* Edit and Delete Resource modals *@
-    @foreach (var resource in Model)
-    {
-        <!--Screen Reader Compatible buttons.-->
-        @* Edit button *@
-        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#editResourceModal-@resource.Id"
-                aria-label="Edit @resource.Title" title="Edit">
-            <i class="bi bi-pencil-fill" aria-hidden="true"></i>
-        </button>
+@* Edit and Delete Resource Modals *@
+@foreach (var resource in Model)
+{
+    <partial name="_EditResourceModal" model="resource" />
+    <partial name="_DeleteResourceModal" model="resource" />
+}
 
-        @* Delete button *@
-        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteResourceModal-@resource.Id"
-                aria-label="Delete @resource.Title" title="Delete">
-            <i class="bi bi-trash3" aria-hidden="true"></i>
-        </button>
-    }
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

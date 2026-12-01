@@ -95,26 +95,32 @@ public class ResourcesController : Controller
 
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            TempData["Error"] = string.Join(" ", ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage));
+            return RedirectToAction("Index", new { projectId = resource.ProjectId });
         }
 
         if (resource.Type == ResourceType.Link)
         {
             if (string.IsNullOrWhiteSpace(resource.URL) || (!resource.URL.StartsWith("https://", StringComparison.OrdinalIgnoreCase) && !resource.URL.StartsWith("http://", StringComparison.OrdinalIgnoreCase)))
             {
-                return BadRequest("A valid HTTP or HTTPS URL is required.");
+                TempData["Error"] = "A valid HTTP or HTTPS URL is required.";
+                return RedirectToAction("Index", new { projectId = resource.ProjectId });
             }
         }
         else if (resource.Type == ResourceType.File)
         {
             if (file == null || file.Length == 0)
             {
-                return BadRequest("Please select a file.");
+                TempData["Error"] = "Please select a file.";
+                return RedirectToAction("Index", new { projectId = resource.ProjectId });
             }
 
             if (file.Length > 10 * 1024 * 1024)
             {
-                return BadRequest("File cannot exceed 10 MB.");
+                TempData["Error"] = "File cannot exceed 10 MB.";
+                return RedirectToAction("Index", new { projectId = resource.ProjectId });
             }
 
             using var stream = new MemoryStream();
@@ -188,14 +194,18 @@ public class ResourcesController : Controller
 
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            TempData["Error"] = string.Join(" ", ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage));
+            return RedirectToAction("Index", new { projectId = existing.ProjectId });
         }
 
         if (existing.Type == ResourceType.Link)
         {
             if (string.IsNullOrWhiteSpace(resource.URL) || (!resource.URL.StartsWith("https://", StringComparison.OrdinalIgnoreCase) && !resource.URL.StartsWith("http://", StringComparison.OrdinalIgnoreCase)))
             {
-                return BadRequest("A valid HTTP or HTTPS URL is required.");
+                TempData["Error"] = "A valid HTTP or HTTPS URL is required.";
+                return RedirectToAction("Index", new { projectId = existing.ProjectId });
             }
         }
         else
