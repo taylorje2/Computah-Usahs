@@ -1,5 +1,5 @@
 /**
- * @summary Saves edited tickets and reloads the page when it succeeds.
+ * @summary Saves edited tickets via AJAX and updates the details page without reloading.
  */
 import TicketRepository from './TicketRepository.js';
 
@@ -12,7 +12,18 @@ const editForm = document.querySelector("#editForm");
 const editError = document.querySelector("#editError");
 
 /**
- * Converts form values to API types, updates the ticket, and reloads on success.
+ * Formats an HTML date input string (YYYY-MM-DD) as MM/DD/YYYY.
+ * @param {string|null} dateString - The date string from the form, or null.
+ * @returns {string} Formatted date or "None".
+ */
+function formatDueDate(dateString) {
+    if (!dateString) return "None";
+    const [year, month, day] = dateString.split("-");
+    return `${month}/${day}/${year}`;
+}
+
+/**
+ * Converts form values to API types, updates the ticket, and refreshes the page DOM on success.
  * @param {SubmitEvent} e - Browser form submission event.
  * @returns {Promise<void>}
  */
@@ -43,7 +54,21 @@ editForm.addEventListener("submit", async (e) => {
 
         await repo.update(ticketData.Id, ticketData);
 
-        window.location.reload();
+        // Update the page fields in-place without reloading.
+        const assignedSelect = editForm.querySelector('[name="AssignedUserId"]');
+        const prioritySelect = editForm.querySelector('[name="Priority"]');
+        const statusSelect = editForm.querySelector('[name="Status"]');
+
+        document.getElementById("ticketTitle").textContent = ticketData.Title;
+        document.getElementById("ticketAssigned").textContent = assignedSelect.options[assignedSelect.selectedIndex].text.trim();
+        document.getElementById("ticketPriority").textContent = prioritySelect.options[prioritySelect.selectedIndex].text.trim();
+        document.getElementById("ticketStatus").textContent = statusSelect.options[statusSelect.selectedIndex].text.trim();
+        document.getElementById("ticketDueDate").textContent = formatDueDate(ticketData.DueDate);
+        document.getElementById("ticketDescription").innerHTML = ticketData.Description || "";
+
+        // Close the Bootstrap modal.
+        const modalEl = document.getElementById("editTicketModal");
+        bootstrap.Modal.getInstance(modalEl)?.hide();
 
     } catch (err) {
         editError.textContent = err.message;

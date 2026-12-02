@@ -4,6 +4,9 @@ using ComputahUsahs.Models;
 
 namespace ComputahUsahs.Controllers;
 
+/// <summary>
+/// home landing page when user is not logged in
+/// </summary>
 public class HomeController : Controller
 {
     public IActionResult Index()

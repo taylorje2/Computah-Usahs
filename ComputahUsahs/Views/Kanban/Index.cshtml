@@ -29,6 +29,13 @@
     </div>
     <div class="row g-3">
         <div id="pageError" class="text-danger" role="alert"></div>
+        @if (TempData["Error"] is string errorMessage)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @errorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
         @* Summary: Shows tickets in the Backlog column. *@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="card kanban-column backlog h-100">
@@ -108,6 +115,7 @@
 
 @* Summary: Loads Quill and the text-editor script. *@
 @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <script src="~/js/text-editor.js" asp-append-version="true"></script>
 }

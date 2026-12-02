@@ -87,7 +87,10 @@ public class TicketsController : Controller
 
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            TempData["Error"] = string.Join(" ", ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage));
+            return RedirectToAction("Index", "Kanban", new { projectId = ticket.ProjectId });
         }
 
         ticket.Id = 0;
@@ -98,8 +101,8 @@ public class TicketsController : Controller
         {
             if (!await CanAccessProjectAsync(ticket.ProjectId, ticket.AssignedUserId))
             {
-                return BadRequest("Invalid assigned user.");
-            }
+                TempData["Error"] = "Invalid assigned user.";
+                return RedirectToAction("Index", "Kanban", new { projectId = ticket.ProjectId });            }
         }
 
         await _ticketRepo.CreateAsync(ticket);
