@@ -15,17 +15,6 @@ Our idea for the project was a project management app. The app features project 
 - Jayden Taylor
 - Steven Mullins
 
-## 🤖 AI Disclosure
-### Design
-- ChatGPT was used for explaining and providing examples for styling components that were added to the app's design. The examples provided by AI taught us how to use Bootstrap classes as well as hand-made css classes to our advantages to achieve desired styling.
-- ChatGPT was also used for explaining bugs we ran into while styling the app, such as bootstrap classes clashing with styling classes that were hand-written, and how to set persistent styling across all pages from the `_Layout.cshtml`.
-
-### Code
-- ChatGPT and Claude were used for explaining and providing examples for unfamiliar or forgotten concepts related to REST APIs, AJAX, authentication, authorization, antiforgery tokens, using the Quill rich text editor, and HTML sanitization. It was also used to help debug any issues we ran into without directly providing the code solution. AI's assistance with these topics gave us additional knowledge on how to implement them into this project and future projects.
-
-### Testing & Other Components
-- ChatGPT was also used for breaking down project requirements, dividing responsibilities, making requirement and accessibility checklists, and organizing tasks for our personal kanban. This is a practice commonly used in software development, including in the company at which Steven and I work. AI's assistance with organization gave us a new perspective on how we can better organize and prepare to complete future projects inside and outside of class.
-
 ## ♿ Accessibility
 ### POUR WCAG guidelines:
 #### Perceivable:
@@ -46,3 +35,14 @@ Our idea for the project was a project management app. The app features project 
 
 #### Other Notes:
 - Accessibility tests were performed on each page through Google's Lighthouse tool and received scores of 100%. 
+
+## 🤖 AI Disclosure
+### Design
+- ChatGPT was used for explaining and providing examples for styling components that were added to the app's design. The examples provided by AI taught us how to use Bootstrap classes as well as hand-made css classes to our advantages to achieve desired styling.
+- ChatGPT was also used for explaining bugs we ran into while styling the app, such as bootstrap classes clashing with styling classes that were hand-written, and how to set persistent styling across all pages from the `_Layout.cshtml`.
+
+### Code
+- ChatGPT and Claude were used for explaining and providing examples for unfamiliar or forgotten concepts related to REST APIs, AJAX, authentication, authorization, antiforgery tokens, using the Quill rich text editor, and HTML sanitization. It was also used to help debug any issues we ran into without directly providing the code solution. AI's assistance with these topics gave us additional knowledge on how to implement them into this project and future projects.
+
+### Testing & Other Components
+- ChatGPT was also used for breaking down project requirements, dividing responsibilities, making requirement and accessibility checklists, and organizing tasks for our personal kanban. This is a practice commonly used in software development, including in the company at which Steven and I work. AI's assistance with organization gave us a new perspective on how we can better organize and prepare to complete future projects inside and outside of class.

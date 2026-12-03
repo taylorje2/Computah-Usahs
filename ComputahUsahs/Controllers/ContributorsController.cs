@@ -94,7 +94,7 @@ public class ContributorsController : Controller
     }
 
     [HttpPost]
-[ValidateAntiForgeryToken]
+    [ValidateAntiForgeryToken]
     /// <summary>
     /// Removes a contributor and clears their ticket assignments
     /// </summary>
