@@ -1,4 +1,3 @@
-@* Summary: Shows the tickets as a Kanban board. *@
 @model ICollection<Ticket>
 @using ComputahUsahs.Models.Enums
 
@@ -20,7 +19,7 @@
         <h1 class="display-5 text-center">Ticket Tracker</h1>
     </div>
     <div class="row">
-        @* Summary: Button that opens the create-ticket modal. *@
+        @* Button that opens the create-ticket modal *@
         <div class="col text-end me-4 mb-3">
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTicketModal">
                 New Ticket <i class="bi bi-plus"></i>
@@ -36,7 +35,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         }
-        @* Summary: Shows tickets in the Backlog column. *@
+        @* Shows tickets in the Backlog column. *@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="card kanban-column backlog h-100">
                 <div class="card-header">
@@ -54,7 +53,7 @@
             </div>
         </div>
 
-        @* Summary: Shows tickets in the Active column. *@
+        @* Shows tickets in the Active column *@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="card kanban-column active h-100">
                 <div class="card-header">
@@ -72,7 +71,7 @@
             </div>
         </div>
 
-        @* Summary: Shows tickets in the Resolved column. *@
+        @* Shows tickets in the Resolved column. *@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="card kanban-column resolved h-100">
                 <div class="card-header">
@@ -90,7 +89,7 @@
             </div>
         </div>
 
-        @* Summary: Shows tickets in the Closed column. *@
+        @* Shows tickets in the Closed column. *@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="card kanban-column closed h-100">
                 <div class="card-header">
@@ -110,10 +109,10 @@
     </div>
 </div>
 
-@* Summary: Shows the create-ticket modal for this project. *@
+@* Shows the create-ticket modal for this project. *@
 <partial name="_CreateTicketModal" model='new Ticket { ProjectId = (int)ViewData["ProjectId"]! }' />
 
-@* Summary: Loads Quill and the text-editor script. *@
+@* Loads Quill and the text-editor script. *@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>

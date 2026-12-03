@@ -1,7 +1,7 @@
 # Project Goose 🪿
 
 ## 📋Overview
-Our idea for the project was a project management app. The app features project organization in the form of internal dashboards that include tabs for project overview, kanban boards, project resource links, and contributor management. Additionally, users will be able to create their own accounts to save projects, invite other contributors, and manage general security.
+Our idea for the project was a project management app. The app features project organization in the form of internal dashboards that include tabs for project overviews, kanban boards, project resource links, and contributor management. Additionally, users will be able to create their own accounts to save projects, invite other contributors, and manage general security.
 
 ### ✨ Features:
 - An `account registration and login system` that allows users to securely access their projects and participate in projects they have joined.
@@ -46,3 +46,4 @@ Our idea for the project was a project management app. The app features project 
 
 ### Testing & Other Components
 - ChatGPT was also used for breaking down project requirements, dividing responsibilities, making requirement and accessibility checklists, and organizing tasks for our personal kanban. This is a practice commonly used in software development, including in the company at which Steven and I work. AI's assistance with organization gave us a new perspective on how we can better organize and prepare to complete future projects inside and outside of class.
+- ChatGPT and Copilot were used to examine comments and documentation to ensure accuracy and recommend missing components. AI's assistance with the documentation helped us better understand how to go about writing comments to ensure that they provide enough context for our code. 

@@ -1,4 +1,3 @@
-@* Summary: Form for adding a link or file resource. *@
 @model Resource
 @using ComputahUsahs.Models.Enums
 
@@ -40,6 +39,7 @@
                         <span asp-validation-for="URL" class="text-danger"></span>
                     </div>
 
+                    @* resource file *@
                     <div class="mb-3">
                         <label for="resourceFile" class="form-label fs-5">File:</label>
                         <input type="file" name="file" id="resourceFile" class="form-control" />

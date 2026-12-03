@@ -22,6 +22,9 @@ public class User : IdentityUser
     [Required, StringLength(50)]
     public string LastName { get; set; } = string.Empty;
 
+    /// <summary>
+    /// User's full name; FirstName + LastName
+    /// </summary>
     [NotMapped]
     public string FullName =>
     string.IsNullOrWhiteSpace(FirstName) && string.IsNullOrWhiteSpace(LastName)

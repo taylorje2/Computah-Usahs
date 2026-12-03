@@ -1,4 +1,3 @@
-@* Summary: Shows the ticket details and edit controls. *@
 @model Ticket
 @inject ComputahUsahs.Services.RichTextSanitizer Sanitizer
 
@@ -6,6 +5,7 @@
     ViewData["Title"] = "Ticket Details";
 }
 
+@* Ticket details *@
 <div class="container-fluid" data-api-base="@ViewData["ApiBase"]">
     <h1 class="display-5 text-center">
         <strong>@ViewData["Title"]</strong>
@@ -15,7 +15,7 @@
     <div class="row">
         <p class="fs-3"><strong>Title: </strong><span id="ticketTitle">@Model.Title</span></p>
     </div>
-    @* Additional Details (assigned, priority, due date) *@
+    @* Additional Details (assigned, priority, due date, status) *@
     <div class="row g-3 mb-4 fs-5">
         <div class="col-12 col-sm-6 col-lg-3">
             <div class="ticket-info-box assigned-box">

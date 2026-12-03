@@ -14,7 +14,7 @@ namespace ComputahUsahsAPI.Controllers;
 /// </summary>
 public class TicketsController : ControllerBase
 {
-    // Provides ticket persistence operations.
+    // Provides ticket operations.
     private readonly ITicketRepository _repository;
     // Provides contributor membership checks.
     private readonly IContributorRepository _contributorRepo;

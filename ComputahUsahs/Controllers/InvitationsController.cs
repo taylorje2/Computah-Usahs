@@ -8,19 +8,19 @@ namespace ComputahUsahs.Controllers;
 
 [Authorize]
 /// <summary>
-/// Controller for joining invitation codes with projects
+/// Controller for joining invitation codes with projects.
 /// </summary>
 public class InvitationsController : Controller
 {
-    // Invitation repo
+    // Provides invitation operations.
     private readonly IInvitationRepository _invitationRepo;
-    // Contributor repo
+    // Provides contributor operations.
     private readonly IContributorRepository _contributorRepo;
-    // Project repo
+    // Provides project operations.
     private readonly IProjectRepository _projectRepo;
 
     /// <summary>
-    /// Initializes invitation, contributor, and project dependencies.
+    /// Constructor for initializing invitation, contributor, and project dependencies.
     /// </summary>
     /// <param name="invitationRepo">Repository used to read invitation codes.</param>
     /// <param name="contributorRepo">Repository used to check membership and add contributors.</param>
@@ -29,13 +29,10 @@ public class InvitationsController : Controller
         IContributorRepository contributorRepo,
         IProjectRepository projectRepo)
     {
-        // Invitations repo
         _invitationRepo = invitationRepo;
 
-        // Contributor repo
         _contributorRepo = contributorRepo;
 
-        // Project repo
         _projectRepo = projectRepo;
     }
 

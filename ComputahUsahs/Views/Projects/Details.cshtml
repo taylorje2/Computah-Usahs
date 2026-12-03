@@ -7,6 +7,7 @@
     var isOwner = (bool)ViewData["IsOwner"]!;
 }
 <div class="row justify-content-center mb-4">
+    @* Contributor count box *@
     <div class="col-md-4 mb-3">
         <div class="card shadow text-center overview-card">
             <div class="card-body">
@@ -17,6 +18,7 @@
         </div>
     </div>
 
+    @* Tickets count box *@
     <div class="col-md-4 mb-3">
         <div class="card shadow text-center overview-card">
             <div class="card-body">
@@ -40,6 +42,7 @@
 
         <hr />
 
+        @* Project desc *@
         @if (string.IsNullOrWhiteSpace(Model.Description))
         {
             <p>No description.</p>

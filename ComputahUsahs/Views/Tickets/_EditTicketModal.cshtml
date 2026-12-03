@@ -1,4 +1,3 @@
-@* Summary: Form for editing a ticket. *@
 @model Ticket
 @using ComputahUsahs.Models.Enums
 @inject ComputahUsahs.Services.RichTextSanitizer Sanitizer
@@ -7,7 +6,7 @@
     var contributors = ViewData["Contributors"] as ICollection<Contributor>;
 }
 
-@* Modal for editing a ticket in details *@
+@* Modal for editing a ticket *@
 <div class="modal fade" id="editTicketModal" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">

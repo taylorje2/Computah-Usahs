@@ -14,7 +14,7 @@ namespace ComputahUsahsAPI.Controllers;
 /// </summary>
 public class InvitationsController : ControllerBase
 {
-    // Provides invitation persistence operations.
+    // Provides invitation operations.
     private readonly IInvitationRepository _invitationRepo;
     // Provides project lookup operations.
     private readonly IProjectRepository _projectRepo;
@@ -36,14 +36,7 @@ public class InvitationsController : ControllerBase
     /// </summary>
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-    /// <summary>
-    /// Creates a unique, active invitation code for a project owned by the current user.
-    /// </summary>
-    /// <param name="projectId">Identifier of the project for which to generate an invitation.</param>
-    /// <returns>
-    /// An OK response containing the code, a not-found response for an unknown project,
-    /// or a forbidden response when the current user does not own the project.
-    /// </returns>
+    
     [HttpPost("{projectId:int}")]
     [ValidateAntiForgeryToken]
     /// <summary>

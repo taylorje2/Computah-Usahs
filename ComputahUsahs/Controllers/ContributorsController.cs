@@ -38,7 +38,9 @@ public class ContributorsController : Controller
         _config = config;
     }
 
-    
+    /// <summary>
+    /// Gets the authenticated user's identity claim, or null when unavailable.
+    /// </summary>
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
     /// <summary>

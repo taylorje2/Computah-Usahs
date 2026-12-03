@@ -5,7 +5,7 @@ using ComputahUsahs.Models;
 namespace ComputahUsahs.Controllers;
 
 /// <summary>
-/// home landing page when user is not logged in
+/// Home landing page when user is not logged in
 /// </summary>
 public class HomeController : Controller
 {
@@ -16,11 +16,6 @@ public class HomeController : Controller
             return RedirectToAction("Index", "Projects");
         }
 
-        return View();
-    }
-
-    public IActionResult Privacy()
-    {
         return View();
     }
 

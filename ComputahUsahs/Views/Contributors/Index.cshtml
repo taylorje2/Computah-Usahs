@@ -1,4 +1,3 @@
-@* Summary: Shows project contributors and owner controls. *@
 @model ICollection<Contributor>
 @using ComputahUsahs.Models.Enums
 
@@ -40,6 +39,7 @@
                     {
                         <tr>
                             <td>
+                                @* Display project owner's name with a badge *@
                                 <span class="@(contributor.ContributorRole == ContributorRole.Owner ? "owner-name" : "")">
                                     @contributor.User.FullName
                                     @if (contributor.ContributorRole == ContributorRole.Owner)

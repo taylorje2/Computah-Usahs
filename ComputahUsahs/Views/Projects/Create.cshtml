@@ -4,6 +4,7 @@
     ViewData["Title"] = "New Project";
 }
 
+@* Create project *@
 <div class="container">
     <div class="row">
         <h1 class="display-5 text-center">@ViewData["Title"]</h1>
@@ -14,12 +15,14 @@
             <form asp-controller="Projects" asp-action="Create" method="post">
                 <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
+                @* Title *@
                 <div class="mb-3">
                     <label asp-for="Title" class="form-label"></label>
                     <input asp-for="Title" class="form-control" />
                     <span asp-validation-for="Title" class="text-danger"></span>
                 </div>
 
+                @* Desc *@
                 <div class="form-group mb-3 project-description-editor">
                     <label asp-for="Description" class="form-label"></label>
 
@@ -29,6 +32,7 @@
                     <span asp-validation-for="Description" class="text-danger"></span>
                 </div>
 
+                @* buttons *@
                 <button type="submit" class="btn btn-primary">Create Project</button>
                 <a asp-controller="Projects" asp-action="Index" class="btn btn-secondary">Cancel</a>
             </form>
